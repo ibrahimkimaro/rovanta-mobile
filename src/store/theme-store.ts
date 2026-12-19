@@ -9,16 +9,17 @@ interface ThemeState {
   mode: ThemeMode;
   hydrated: boolean;
   transitionTick: number;
-  transitionTarget: 'dark' | 'light' | null;
+  pendingMode: ThemeMode | null;
   hydrateTheme: () => Promise<void>;
   setMode: (mode: ThemeMode) => Promise<void>;
+  commitPendingMode: () => void;
 }
 
 export const useThemeStore = create<ThemeState>((set, get) => ({
   mode: 'system',
   hydrated: false,
   transitionTick: 0,
-  transitionTarget: null,
+  pendingMode: null,
 
   hydrateTheme: async () => {
     try {
@@ -35,13 +36,19 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
   },
 
   setMode: async (mode) => {
-    const target: 'dark' | 'light' | null =
-      mode === 'dark' ? 'dark' : mode === 'light' ? 'light' : null;
+    if (get().mode === mode) return;
+    // Stage 1: trigger eye-adaptive veil BEFORE flipping colors so there is zero harsh flash
     set({
-      mode,
+      pendingMode: mode,
       transitionTick: get().transitionTick + 1,
-      transitionTarget: target,
     });
     await setSecureItem(StorageKeys.THEME_MODE, mode);
+  },
+
+  commitPendingMode: () => {
+    const next = get().pendingMode;
+    if (next) {
+      set({ mode: next, pendingMode: null });
+    }
   },
 }));

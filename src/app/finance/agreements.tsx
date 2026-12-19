@@ -7,16 +7,18 @@ import { RovantaRadius, RovantaSpacing, RovantaTypography } from '@/config/theme
 import { useAgreements } from '@/features/finance/hooks/useAgreements';
 import { SettingsPageShell } from '@/features/settings/components/SettingsPageShell';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
+import { useTranslation } from '@/i18n/useTranslation';
 
 export default function AgreementsScreen(): React.ReactElement {
   const { colors } = useRovantaTheme();
+  const { t } = useTranslation();
   const a = useAgreements();
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   return (
     <SettingsPageShell
-      title="Agreements & Contracts"
-      subtitle="Digital rental agreements & OTP e-signatures"
+      title={t('agreements_title')}
+      subtitle={t('agreements_sub')}
       error={a.error}
       success={a.notice}
     >

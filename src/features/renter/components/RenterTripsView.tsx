@@ -15,12 +15,14 @@ import { RovantaRadius, RovantaSpacing, RovantaTypography } from '@/config/theme
 import type { OwnerBooking } from '@/features/owner/schemas/owner-schemas';
 import { useRenterMarketplace } from '@/features/renter/hooks/useRenterMarketplace';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
+import { useTranslation } from '@/i18n/useTranslation';
 import { addTripToCalendar } from '@/lib/calendar-service';
 import { formatTzs } from '@/lib/format';
 import { sendSmsMessage } from '@/lib/sms-service';
 
 export function RenterTripsView(): React.ReactElement {
   const { colors } = useRovantaTheme();
+  const { t } = useTranslation();
   const { trips, isLoadingTrips, isRefreshing, refreshAll } = useRenterMarketplace();
 
   const keyExtractor = useCallback((item: OwnerBooking) => item.id, []);
@@ -74,14 +76,18 @@ export function RenterTripsView(): React.ReactElement {
             style={[styles.tripBtn, { backgroundColor: colors.bgInput, borderColor: colors.border }]}
           >
             <Ionicons name="calendar-outline" size={14} color={colors.textPrimary} />
-            <Text style={[styles.tripBtnText, { color: colors.textPrimary }]}>Add to Calendar</Text>
+            <Text style={[styles.tripBtnText, { color: colors.textPrimary }]}>
+              {t('renter_add_calendar')}
+            </Text>
           </Pressable>
           <Pressable
             onPress={() => void handleShareSms(item)}
             style={[styles.tripBtn, { backgroundColor: colors.bgInput, borderColor: colors.border }]}
           >
             <Ionicons name="chatbox-ellipses-outline" size={14} color={colors.textPrimary} />
-            <Text style={[styles.tripBtnText, { color: colors.textPrimary }]}>Share via SMS</Text>
+            <Text style={[styles.tripBtnText, { color: colors.textPrimary }]}>
+              {t('renter_share_sms')}
+            </Text>
           </Pressable>
         </View>
       </View>
@@ -92,7 +98,9 @@ export function RenterTripsView(): React.ReactElement {
   return (
     <View style={styles.root}>
       <View style={styles.header}>
-        <Text style={[styles.screenTitle, { color: colors.textPrimary }]}>My Trips</Text>
+        <Text style={[styles.screenTitle, { color: colors.textPrimary }]}>
+          {t('renter_my_trips')}
+        </Text>
         <Text style={[styles.count, { color: colors.textSecondary }]}>{trips.length} trips</Text>
       </View>
 

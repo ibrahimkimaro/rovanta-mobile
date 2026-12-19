@@ -19,6 +19,7 @@ import { SelfieLivenessModal } from '@/features/settings/components/SelfieLivene
 import { SettingsPageShell } from '@/features/settings/components/SettingsPageShell';
 import { useKycDocuments } from '@/features/settings/hooks/useKycDocuments';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
+import { useTranslation } from '@/i18n/useTranslation';
 import { useAuthStore } from '@/store/auth-store';
 
 const DOC_TYPES: readonly { key: KycDocType; label: string }[] = [
@@ -30,6 +31,7 @@ const DOC_TYPES: readonly { key: KycDocType; label: string }[] = [
 
 export default function KycSettingsScreen(): React.ReactElement {
   const { colors } = useRovantaTheme();
+  const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const k = useKycDocuments();
   const [revealNumbers, setRevealNumbers] = useState(false);
@@ -55,8 +57,8 @@ export default function KycSettingsScreen(): React.ReactElement {
 
   return (
     <SettingsPageShell
-      title="Identity & Verification"
-      subtitle="NIDA, Driving Licence & PDPA 2022"
+      title={t('kyc_title')}
+      subtitle={t('kyc_sub')}
       error={k.statusError}
       success={k.statusSuccess}
     >
@@ -85,7 +87,7 @@ export default function KycSettingsScreen(): React.ReactElement {
 
         <View style={styles.topBtnRow}>
           <BrandButton
-            label={k.showDetails ? 'Hide Details' : `See Details (${k.documents.length})`}
+            label={k.showDetails ? t('kyc_hide_details') : `${t('kyc_see_details')} (${k.documents.length})`}
             icon={k.showDetails ? 'eye-off-outline' : 'eye-outline'}
             variant="secondary"
             compact
@@ -93,7 +95,7 @@ export default function KycSettingsScreen(): React.ReactElement {
             style={styles.flex}
           />
           <BrandButton
-            label="Upload Doc"
+            label={t('kyc_upload_doc')}
             icon="cloud-upload-outline"
             compact
             onPress={() => k.openEditorForDoc()}
@@ -101,7 +103,7 @@ export default function KycSettingsScreen(): React.ReactElement {
           />
         </View>
         <BrandButton
-          label="Live Selfie Check (AI Liveness)"
+          label={t('kyc_live_selfie')}
           icon="scan-outline"
           variant="secondary"
           compact

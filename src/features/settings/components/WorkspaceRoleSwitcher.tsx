@@ -7,37 +7,40 @@ import type { AccountRole } from '@/features/auth/schemas/auth-schemas';
 import { RoleSwitchOverlay } from '@/features/settings/components/RoleSwitchOverlay';
 import { useRoleSwitch } from '@/features/settings/hooks/useRoleSwitch';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
+import type { TranslationKey } from '@/i18n/messages/en';
+import { useTranslation } from '@/i18n/useTranslation';
 
 interface WorkspaceOption {
   role: AccountRole;
-  label: string;
-  description: string;
+  labelKey: TranslationKey;
+  descKey: TranslationKey;
   icon: keyof typeof Ionicons.glyphMap;
 }
 
 const WORKSPACES: readonly WorkspaceOption[] = [
   {
     role: 'individual',
-    label: 'Renter',
-    description: 'Browse verified vehicles & hire drivers',
+    labelKey: 'role_renter',
+    descKey: 'role_renter_desc',
     icon: 'car-outline',
   },
   {
     role: 'business',
-    label: 'Vehicle Owner',
-    description: 'Manage your fleet, bookings & earnings',
+    labelKey: 'role_owner',
+    descKey: 'role_owner_desc',
     icon: 'key-outline',
   },
   {
     role: 'driver',
-    label: 'Pro Driver',
-    description: 'Go online, accept rides & track earnings',
+    labelKey: 'role_driver',
+    descKey: 'role_driver_desc',
     icon: 'navigate-outline',
   },
 ];
 
 export function WorkspaceRoleSwitcher(): React.ReactElement {
   const { colors } = useRovantaTheme();
+  const { t } = useTranslation();
   const [sheetOpen, setSheetOpen] = useState(false);
   const [pendingRole, setPendingRole] = useState<AccountRole | null>(null);
 
@@ -97,14 +100,14 @@ export function WorkspaceRoleSwitcher(): React.ReactElement {
         </View>
         <View style={styles.triggerText}>
           <Text style={[styles.triggerTitle, { color: colors.textPrimary }]}>
-            Switch Workspace
+            {t('switch_workspace')}
           </Text>
           <Text style={[styles.triggerSub, { color: colors.textSecondary }]}>
-            Active: {currentWorkspace.label}
+            {t('active')}: {t(currentWorkspace.labelKey)}
           </Text>
         </View>
         <View style={[styles.changePill, { backgroundColor: colors.bgInput, borderColor: colors.border }]}>
-          <Text style={[styles.changeText, { color: colors.textPrimary }]}>Change</Text>
+          <Text style={[styles.changeText, { color: colors.textPrimary }]}>{t('change')}</Text>
           <Ionicons name="chevron-down" size={14} color={colors.textSecondary} />
         </View>
       </Pressable>
@@ -134,7 +137,7 @@ export function WorkspaceRoleSwitcher(): React.ReactElement {
             <View style={[styles.handle, { backgroundColor: colors.border }]} />
             <View style={styles.sheetHeader}>
               <Text style={[styles.sheetTitle, { color: colors.textPrimary }]}>
-                {pendingWorkspace ? `Switch to ${pendingWorkspace.label}?` : 'Choose Workspace'}
+                {pendingWorkspace ? `${t('switch_workspace')}: ${t(pendingWorkspace.labelKey)}` : t('choose_workspace')}
               </Text>
               <Pressable onPress={closeSheet} hitSlop={10}>
                 <Ionicons name="close" size={21} color={colors.textSecondary} />
@@ -152,15 +155,12 @@ export function WorkspaceRoleSwitcher(): React.ReactElement {
                   <Ionicons name="warning-outline" size={20} color={colors.warning} />
                   <View style={{ flex: 1, gap: 4 }}>
                     <Text style={[styles.warningTitle, { color: colors.textPrimary }]}>
-                      Switching from {currentWorkspace.label} to {pendingWorkspace.label}
+                      {t(currentWorkspace.labelKey)} → {t(pendingWorkspace.labelKey)}
                     </Text>
                     <Text style={[styles.warningText, { color: colors.textSecondary }]}>
                       • Your single ROVANTA account, verified NIDA/KYC, messages, and bookings stay
                       synced automatically.{'\n'}
-                      • Your dashboard tabs and tools will change to {pendingWorkspace.label} mode.
-                      {'\n'}
-                      • If this is your first time in {pendingWorkspace.label} mode, it will be
-                      activated on your account automatically.
+                      • Your dashboard tabs and tools will change to {t(pendingWorkspace.labelKey)}.
                     </Text>
                   </View>
                 </View>
@@ -173,7 +173,9 @@ export function WorkspaceRoleSwitcher(): React.ReactElement {
                       { backgroundColor: colors.bgInput, borderColor: colors.border },
                     ]}
                   >
-                    <Text style={[styles.warnBtnText, { color: colors.textPrimary }]}>Back</Text>
+                    <Text style={[styles.warnBtnText, { color: colors.textPrimary }]}>
+                      {t('back')}
+                    </Text>
                   </Pressable>
                   <Pressable
                     onPress={confirmSwitch}
@@ -183,7 +185,7 @@ export function WorkspaceRoleSwitcher(): React.ReactElement {
                     ]}
                   >
                     <Text style={[styles.warnBtnText, { color: colors.accentOnPrimary }]}>
-                      Confirm Switch
+                      {t('confirm_switch')}
                     </Text>
                   </Pressable>
                 </View>
@@ -226,10 +228,10 @@ export function WorkspaceRoleSwitcher(): React.ReactElement {
 
                     <View style={styles.optionText}>
                       <Text style={[styles.optionTitle, { color: colors.textPrimary }]}>
-                        {item.label}
+                        {t(item.labelKey)}
                       </Text>
                       <Text style={[styles.optionDesc, { color: colors.textSecondary }]}>
-                        {item.description}
+                        {t(item.descKey)}
                       </Text>
                     </View>
 
@@ -248,7 +250,7 @@ export function WorkspaceRoleSwitcher(): React.ReactElement {
                           { color: isActive ? colors.accentOnPrimary : colors.textSecondary },
                         ]}
                       >
-                        {isActive ? 'Active' : isEnabled ? 'Switch' : 'Enable'}
+                        {isActive ? t('active') : isEnabled ? t('switch_btn') : t('enable_btn')}
                       </Text>
                     </View>
                   </Pressable>

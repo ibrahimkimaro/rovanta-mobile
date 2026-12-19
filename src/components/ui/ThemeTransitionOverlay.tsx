@@ -12,79 +12,111 @@ import Animated, {
 import { useTranslation } from '@/i18n/useTranslation';
 import { useThemeStore } from '@/store/theme-store';
 
+/**
+ * Eye-Adaptive Theme Transition:
+ * 1. Gently fades in a soft mid-tone veil (260ms) BEFORE colors flip — zero harsh white/black flash.
+ * 2. Commits the new Light/Dark palette cleanly underneath the veil.
+ * 3. Slowly dissolves the veil over 520ms so the user's eyes adapt comfortably.
+ */
 export function ThemeTransitionOverlay(): React.ReactElement | null {
   const transitionTick = useThemeStore((s) => s.transitionTick);
-  const transitionTarget = useThemeStore((s) => s.transitionTarget);
+  const pendingMode = useThemeStore((s) => s.pendingMode);
+  const commitPendingMode = useThemeStore((s) => s.commitPendingMode);
   const { t } = useTranslation();
 
   const [visible, setVisible] = useState(false);
-  const opacity = useSharedValue(0);
-  const orbScale = useSharedValue(0.6);
+  const [targetDark, setTargetDark] = useState(true);
+  const veilOpacity = useSharedValue(0);
+  const badgeScale = useSharedValue(0.88);
+  const badgeOpacity = useSharedValue(0);
 
   useEffect(() => {
-    if (transitionTick === 0 || !transitionTarget) return;
+    if (transitionTick === 0 || !pendingMode) return;
+    const goingDark = pendingMode === 'dark';
+    setTargetDark(goingDark);
     setVisible(true);
-    opacity.value = withSequence(
-      withTiming(1, { duration: 150, easing: Easing.out(Easing.cubic) }),
-      withTiming(1, { duration: 140 }),
-      withTiming(0, { duration: 220, easing: Easing.in(Easing.cubic) }, (finished) => {
-        if (finished) {
-          runOnJS(setVisible)(false);
+
+    // Stage 1 (260ms): Soft neutral veil fades in gently
+    // Stage 2 (at 260ms): Commit theme underneath while veil shields eyes
+    // Stage 3 (520ms): Slow eye-adaptive dissolve revealing new palette
+    veilOpacity.value = withSequence(
+      withTiming(
+        0.96,
+        { duration: 260, easing: Easing.bezier(0.4, 0, 0.2, 1) },
+        (done) => {
+          if (done) {
+            runOnJS(commitPendingMode)();
+          }
         }
-      })
+      ),
+      withTiming(0.96, { duration: 120 }),
+      withTiming(
+        0,
+        { duration: 520, easing: Easing.bezier(0.22, 1, 0.36, 1) },
+        (finished) => {
+          if (finished) {
+            runOnJS(setVisible)(false);
+          }
+        }
+      )
     );
-    orbScale.value = withSequence(
-      withTiming(0.7, { duration: 10 }),
-      withTiming(1.06, { duration: 200, easing: Easing.out(Easing.back(1.6)) }),
-      withTiming(0.95, { duration: 240 })
-    );
-  }, [transitionTick, transitionTarget, opacity, orbScale]);
 
-  const backdropStyle = useAnimatedStyle(() => ({
-    opacity: opacity.value,
+    badgeOpacity.value = withSequence(
+      withTiming(1, { duration: 240, easing: Easing.out(Easing.cubic) }),
+      withTiming(1, { duration: 160 }),
+      withTiming(0, { duration: 360, easing: Easing.in(Easing.cubic) })
+    );
+
+    badgeScale.value = withSequence(
+      withTiming(0.88, { duration: 10 }),
+      withTiming(1, { duration: 280, easing: Easing.out(Easing.cubic) }),
+      withTiming(0.96, { duration: 480 })
+    );
+  }, [transitionTick, pendingMode, commitPendingMode, veilOpacity, badgeOpacity, badgeScale]);
+
+  const veilStyle = useAnimatedStyle(() => ({
+    opacity: veilOpacity.value,
   }));
 
-  const pillStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: orbScale.value }],
+  const badgeStyle = useAnimatedStyle(() => ({
+    opacity: badgeOpacity.value,
+    transform: [{ scale: badgeScale.value }],
   }));
 
-  if (!visible || !transitionTarget) return null;
+  if (!visible) return null;
 
-  const toDark = transitionTarget === 'dark';
+  // Soft mid-tone adaptive veil prevents harsh high-contrast shock to the eyes
+  const adaptiveVeilColor = targetDark ? '#1A1A20' : '#E7E7EC';
 
   return (
     <Animated.View
       pointerEvents="none"
-      style={[
-        styles.overlay,
-        { backgroundColor: toDark ? 'rgba(9, 9, 11, 0.72)' : 'rgba(255, 255, 255, 0.72)' },
-        backdropStyle,
-      ]}
+      style={[styles.overlay, { backgroundColor: adaptiveVeilColor }, veilStyle]}
     >
       <Animated.View
         style={[
           styles.badge,
           {
-            backgroundColor: toDark ? '#141418' : '#FFFFFF',
-            borderColor: toDark ? 'rgba(255,255,255,0.16)' : 'rgba(10,10,10,0.12)',
+            backgroundColor: targetDark ? '#24242B' : '#F4F4F7',
+            borderColor: targetDark ? 'rgba(255,255,255,0.12)' : 'rgba(10,10,10,0.08)',
           },
-          pillStyle,
+          badgeStyle,
         ]}
       >
         <View
           style={[
             styles.iconCircle,
-            { backgroundColor: toDark ? 'rgba(251,191,36,0.14)' : 'rgba(24,24,27,0.08)' },
+            { backgroundColor: targetDark ? 'rgba(251,191,36,0.14)' : 'rgba(245,158,11,0.14)' },
           ]}
         >
           <Ionicons
-            name={toDark ? 'moon' : 'sunny'}
-            size={28}
-            color={toDark ? '#FBBF24' : '#F59E0B'}
+            name={targetDark ? 'moon' : 'sunny'}
+            size={26}
+            color={targetDark ? '#FBBF24' : '#D97706'}
           />
         </View>
-        <Text style={[styles.label, { color: toDark ? '#FFFFFF' : '#09090B' }]}>
-          {toDark ? t('theme_dark_mode') : t('theme_light_mode')}
+        <Text style={[styles.label, { color: targetDark ? '#F4F4F5' : '#18181B' }]}>
+          {targetDark ? t('theme_dark_mode') : t('theme_light_mode')}
         </Text>
       </Animated.View>
     </Animated.View>
@@ -103,28 +135,23 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   badge: {
-    paddingHorizontal: 24,
+    paddingHorizontal: 26,
     paddingVertical: 18,
     borderRadius: 24,
     borderWidth: 1,
     alignItems: 'center',
     gap: 10,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.28,
-    shadowRadius: 18,
-    elevation: 12,
   },
   iconCircle: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 54,
+    height: 54,
+    borderRadius: 27,
     alignItems: 'center',
     justifyContent: 'center',
   },
   label: {
-    fontSize: 14,
-    fontWeight: '800',
-    letterSpacing: 0.5,
+    fontSize: 13.5,
+    fontWeight: '700',
+    letterSpacing: 0.4,
   },
 });

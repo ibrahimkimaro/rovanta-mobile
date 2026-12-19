@@ -2,14 +2,16 @@ import React from 'react';
 import { ProfileSettingsPanel } from '@/features/settings/components/ProfileSettingsPanel';
 import { SettingsPageShell } from '@/features/settings/components/SettingsPageShell';
 import { useAccountSettings } from '@/features/settings/hooks/useAccountSettings';
+import { useTranslation } from '@/i18n/useTranslation';
 
 export default function ManageProfileScreen(): React.ReactElement {
+  const { t } = useTranslation();
   const s = useAccountSettings();
 
   return (
     <SettingsPageShell
-      title="Manage Profile"
-      subtitle="Personal details, contact info & language"
+      title={t('profile_manage_title')}
+      subtitle={t('profile_manage_sub')}
       error={s.statusError}
       success={s.statusSuccess}
     >

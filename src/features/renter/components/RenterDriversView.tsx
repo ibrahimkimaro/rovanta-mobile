@@ -19,6 +19,7 @@ import { useFindDriverFlow } from '@/features/renter/hooks/useFindDriverFlow';
 import type { PublicDriver } from '@/features/renter/schemas/renter-schemas';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
 import { cityToCoords } from '@/hooks/useUserLocation';
+import { useTranslation } from '@/i18n/useTranslation';
 import { formatTzs } from '@/lib/format';
 import { useAuthStore } from '@/store/auth-store';
 
@@ -28,6 +29,7 @@ function buildDirectTopic(a: string, b: string): string {
 
 export function RenterDriversView(): React.ReactElement {
   const { colors } = useRovantaTheme();
+  const { t } = useTranslation();
   const me = useAuthStore((s) => s.user);
   const f = useFindDriverFlow();
 
@@ -137,7 +139,9 @@ export function RenterDriversView(): React.ReactElement {
             }
             style={[styles.hireBtn, { backgroundColor: colors.accent }]}
           >
-            <Text style={[styles.hireBtnText, { color: colors.accentOnPrimary }]}>Hire</Text>
+            <Text style={[styles.hireBtnText, { color: colors.accentOnPrimary }]}>
+              {t('renter_hire')}
+            </Text>
           </Pressable>
         </View>
       </View>
@@ -183,7 +187,7 @@ export function RenterDriversView(): React.ReactElement {
                   f.setActiveField('pickup');
                 }}
                 onFocus={() => f.setActiveField('pickup')}
-                placeholder="Pickup location"
+                placeholder={t('renter_pickup_placeholder')}
                 placeholderTextColor={colors.textMuted}
                 style={[styles.input, { color: colors.textPrimary }]}
               />
@@ -203,7 +207,7 @@ export function RenterDriversView(): React.ReactElement {
                   f.setActiveField('dest');
                 }}
                 onFocus={() => f.setActiveField('dest')}
-                placeholder="Where are you going? (Destination)"
+                placeholder={t('renter_dest_placeholder')}
                 placeholderTextColor={colors.textMuted}
                 style={[styles.input, { color: colors.textPrimary }]}
               />
@@ -267,7 +271,7 @@ export function RenterDriversView(): React.ReactElement {
 
           <View style={styles.dualBtnRow}>
             <BrandButton
-              label="Find Nearby"
+              label={t('renter_find_nearby')}
               icon="locate-outline"
               variant="secondary"
               onPress={f.handleFindNearbyDrivers}
@@ -276,7 +280,7 @@ export function RenterDriversView(): React.ReactElement {
               style={styles.flexBtn}
             />
             <BrandButton
-              label="Find Driver"
+              label={t('renter_find_driver')}
               icon="arrow-forward"
               onPress={() =>
                 router.push({

@@ -9,11 +9,13 @@ import { SecuritySettingsPanel } from '@/features/settings/components/SecuritySe
 import { SettingsPageShell } from '@/features/settings/components/SettingsPageShell';
 import { useAccountSettings } from '@/features/settings/hooks/useAccountSettings';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
+import { useTranslation } from '@/i18n/useTranslation';
 import { checkDeviceIntegrity, type DeviceIntegrityReport } from '@/lib/app-integrity';
 import { useAuthStore } from '@/store/auth-store';
 
 export default function SecuritySettingsScreen(): React.ReactElement {
   const { colors } = useRovantaTheme();
+  const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const s = useAccountSettings();
   const { handleLogout, isPending: isLoggingOut } = useLogout();
@@ -36,8 +38,8 @@ export default function SecuritySettingsScreen(): React.ReactElement {
 
   return (
     <SettingsPageShell
-      title="Password & Security"
-      subtitle="Biometrics, hardware integrity & PDPA 2022"
+      title={t('security_title')}
+      subtitle={t('security_sub')}
       error={s.statusError}
       success={s.statusSuccess}
     >
@@ -113,7 +115,7 @@ export default function SecuritySettingsScreen(): React.ReactElement {
         ) : null}
 
         <BrandButton
-          label={integrityReport ? 'Re-verify Device Integrity' : 'Verify Device Integrity'}
+          label={integrityReport ? t('security_reverify_device') : t('security_verify_device')}
           icon="hardware-chip-outline"
           variant="secondary"
           compact

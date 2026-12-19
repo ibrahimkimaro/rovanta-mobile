@@ -13,13 +13,15 @@ import {
 } from '@/features/renter/hooks/useHireDriver';
 import { SettingsPageShell } from '@/features/settings/components/SettingsPageShell';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
+import type { TranslationKey } from '@/i18n/messages/en';
+import { useTranslation } from '@/i18n/useTranslation';
 import { formatTzs } from '@/lib/format';
 
-const STEPS: readonly { num: WizardStep; label: string }[] = [
-  { num: 1, label: 'Trip' },
-  { num: 2, label: 'Vehicle' },
-  { num: 3, label: 'Driver' },
-  { num: 4, label: 'Review' },
+const STEPS: readonly { num: WizardStep; labelKey: TranslationKey }[] = [
+  { num: 1, labelKey: 'hire_step_trip' },
+  { num: 2, labelKey: 'hire_step_vehicle' },
+  { num: 3, labelKey: 'hire_step_driver' },
+  { num: 4, labelKey: 'hire_step_review' },
 ];
 
 export default function HireDriverScreen(): React.ReactElement {
@@ -38,6 +40,7 @@ export default function HireDriverScreen(): React.ReactElement {
     durationMin?: string;
   }>();
   const { colors } = useRovantaTheme();
+  const { t } = useTranslation();
   const h = useHireDriver({
     driverId: typeof params.driverId === 'string' ? params.driverId : undefined,
     driverName: typeof params.driverName === 'string' ? params.driverName : undefined,
@@ -60,8 +63,8 @@ export default function HireDriverScreen(): React.ReactElement {
 
   return (
     <SettingsPageShell
-      title="Hire a Pro Driver"
-      subtitle={`Step ${h.step} of 4 · ${STEPS[h.step - 1].label}`}
+      title={t('hire_title')}
+      subtitle={`${h.step}/4 · ${t(STEPS[h.step - 1].labelKey)}`}
       error={h.error}
     >
       {/* 4-Step Progress Indicator */}
@@ -99,7 +102,7 @@ export default function HireDriverScreen(): React.ReactElement {
                   { color: active ? colors.textPrimary : colors.textMuted },
                 ]}
               >
-                {s.label}
+                {t(s.labelKey)}
               </Text>
             </View>
           );
@@ -121,7 +124,7 @@ export default function HireDriverScreen(): React.ReactElement {
           />
           <View style={styles.flex}>
             <Text style={[styles.pinnedEyebrow, { color: colors.textMuted }]}>
-              SELECTED DRIVER
+              {t('hire_selected_driver')}
             </Text>
             <View style={styles.pinnedNameRow}>
               <Text style={[styles.driverName, { color: colors.textPrimary }]} numberOfLines={1}>
@@ -144,7 +147,9 @@ export default function HireDriverScreen(): React.ReactElement {
                 { backgroundColor: colors.bgInput, borderColor: colors.border },
               ]}
             >
-              <Text style={[styles.changeBtnText, { color: colors.textPrimary }]}>Change</Text>
+              <Text style={[styles.changeBtnText, { color: colors.textPrimary }]}>
+                {t('change')}
+              </Text>
             </Pressable>
           ) : null}
         </View>
@@ -153,7 +158,9 @@ export default function HireDriverScreen(): React.ReactElement {
       {/* STEP 1: TRIP & SCHEDULE */}
       {h.step === 1 ? (
         <View style={[styles.card, { backgroundColor: colors.bgCard, borderColor: colors.border }]}>
-          <Text style={[styles.label, { color: colors.textSecondary }]}>Driver Service Type</Text>
+          <Text style={[styles.label, { color: colors.textSecondary }]}>
+            {t('hire_service_type')}
+          </Text>
           <Pressable
             onPress={() => setServiceModalOpen(true)}
             style={[styles.dropdown, { backgroundColor: colors.bgInput, borderColor: colors.border }]}

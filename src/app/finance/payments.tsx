@@ -6,16 +6,18 @@ import { RovantaRadius, RovantaSpacing, RovantaTypography } from '@/config/theme
 import { usePayments } from '@/features/finance/hooks/usePayments';
 import { SettingsPageShell } from '@/features/settings/components/SettingsPageShell';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
+import { useTranslation } from '@/i18n/useTranslation';
 import { formatTzs } from '@/lib/format';
 
 export default function PaymentsScreen(): React.ReactElement {
   const { colors } = useRovantaTheme();
+  const { t } = useTranslation();
   const p = usePayments();
 
   return (
     <SettingsPageShell
-      title="Payments & Transactions"
-      subtitle="Mobile money payments, balances & ledger"
+      title={t('payments_title')}
+      subtitle={t('payments_sub')}
     >
       <View style={[styles.heroCard, { backgroundColor: colors.bgCard, borderColor: colors.border }]}>
         <Text style={[styles.label, { color: colors.textSecondary }]}>Total Booking Volume</Text>

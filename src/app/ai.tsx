@@ -22,9 +22,11 @@ import {
   type AiChatMessage,
 } from '@/features/ai/hooks/useRovantaAi';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
+import { useTranslation } from '@/i18n/useTranslation';
 
 export default function RovantaAiScreen(): React.ReactElement {
   const { colors } = useRovantaTheme();
+  const { t } = useTranslation();
   const ai = useRovantaAi();
 
   const invertedMessages = useMemo(() => [...ai.messages].reverse(), [ai.messages]);
@@ -100,10 +102,8 @@ export default function RovantaAiScreen(): React.ReactElement {
         </Pressable>
 
         <View style={styles.headerText}>
-          <Text style={[styles.title, { color: colors.textPrimary }]}>ROVANTA AI</Text>
-          <Text style={[styles.sub, { color: colors.textSecondary }]}>
-            Live vehicles, drivers, bookings & NIDA guide
-          </Text>
+          <Text style={[styles.title, { color: colors.textPrimary }]}>{t('ai_title')}</Text>
+          <Text style={[styles.sub, { color: colors.textSecondary }]}>{t('ai_subtitle')}</Text>
         </View>
 
         <Pressable
@@ -193,7 +193,7 @@ export default function RovantaAiScreen(): React.ReactElement {
           <TextInput
             value={ai.input}
             onChangeText={ai.setInput}
-            placeholder="Ask ROVANTA AI anything..."
+            placeholder={t('ai_placeholder')}
             placeholderTextColor={colors.textMuted}
             style={[
               styles.input,

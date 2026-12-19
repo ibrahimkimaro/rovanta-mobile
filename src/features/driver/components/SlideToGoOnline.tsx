@@ -16,6 +16,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { RovantaRadius } from '@/config/theme';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
+import { useTranslation } from '@/i18n/useTranslation';
 
 interface SlideToGoOnlineProps {
   isOnline: boolean;
@@ -32,6 +33,7 @@ export function SlideToGoOnline({
   onSlideComplete,
 }: SlideToGoOnlineProps): React.ReactElement {
   const { colors, isDark } = useRovantaTheme();
+  const { t } = useTranslation();
   const maxSlideSV = useSharedValue(220);
   const translateX = useSharedValue(0);
 
@@ -130,7 +132,7 @@ export function SlideToGoOnline({
             <ActivityIndicator size="small" color={labelColor} />
           ) : (
             <Text style={[styles.label, { color: labelColor }]}>
-              {isOnline ? 'Online · Slide to Go Offline' : 'Slide to Go Online'}
+              {isOnline ? `${t('online')} · ${t('driver_slide_offline')}` : t('driver_slide_online')}
             </Text>
           )}
         </Animated.View>

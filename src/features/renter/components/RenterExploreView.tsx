@@ -22,10 +22,12 @@ import {
   useRenterMarketplace,
 } from '@/features/renter/hooks/useRenterMarketplace';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
+import { useTranslation } from '@/i18n/useTranslation';
 import { formatTzs } from '@/lib/format';
 
 export function RenterExploreView(): React.ReactElement {
   const { colors } = useRovantaTheme();
+  const { t } = useTranslation();
   const {
     user,
     search,
@@ -111,7 +113,7 @@ export function RenterExploreView(): React.ReactElement {
           <TextInput
             value={search}
             onChangeText={setSearch}
-            placeholder="Search Prado, SUV, Safari 4x4..."
+            placeholder={t('renter_search_placeholder')}
             placeholderTextColor={colors.textMuted}
             style={[styles.searchInput, { color: colors.textPrimary }]}
           />

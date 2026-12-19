@@ -233,7 +233,7 @@ export default function AccountTabScreen(): React.ReactElement {
                     { color: isVerified ? colors.successText : colors.warning },
                   ]}
                 >
-                  {isVerified ? 'Verified' : kycRaw.replace(/_/g, ' ')}
+                  {isVerified ? t('verified') : kycRaw.replace(/_/g, ' ')}
                 </Text>
               </View>
             </View>
@@ -243,7 +243,7 @@ export default function AccountTabScreen(): React.ReactElement {
               style={[styles.editChip, { borderColor: colors.border }]}
             >
               <Ionicons name="create-outline" size={14} color={colors.textPrimary} />
-              <Text style={[styles.editChipText, { color: colors.textPrimary }]}>Edit</Text>
+              <Text style={[styles.editChipText, { color: colors.textPrimary }]}>{t('edit')}</Text>
             </Pressable>
           </View>
         </LinearGradient>
@@ -251,10 +251,14 @@ export default function AccountTabScreen(): React.ReactElement {
         {/* Switch between Renter / Owner / Pro Driver */}
         <WorkspaceRoleSwitcher />
 
-        <Text style={[styles.groupHeading, { color: colors.textSecondary }]}>ACCOUNT</Text>
+        <Text style={[styles.groupHeading, { color: colors.textSecondary }]}>
+          {t('menu_account_section')}
+        </Text>
         {renderMenuGroup(ACCOUNT_MENU)}
 
-        <Text style={[styles.groupHeading, { color: colors.textSecondary }]}>SUPPORT & LEGAL</Text>
+        <Text style={[styles.groupHeading, { color: colors.textSecondary }]}>
+          {t('menu_support_section')}
+        </Text>
         {renderMenuGroup(SUPPORT_MENU)}
 
         {/* Premium Gradient Sign Out Button */}
@@ -262,7 +266,7 @@ export default function AccountTabScreen(): React.ReactElement {
           onPress={() => setShowSignOutDialog(true)}
           style={({ pressed }) => [styles.signOutWrap, pressed && { opacity: 0.82 }]}
           accessibilityRole="button"
-          accessibilityLabel="Sign Out"
+          accessibilityLabel={t('sign_out')}
         >
           <LinearGradient
             colors={['#E11D48', '#9F1239']}
@@ -271,7 +275,7 @@ export default function AccountTabScreen(): React.ReactElement {
             style={styles.signOutGrad}
           >
             <Ionicons name="log-out-outline" size={19} color="#FFFFFF" />
-            <Text style={styles.signOutText}>Sign Out</Text>
+            <Text style={styles.signOutText}>{t('sign_out')}</Text>
           </LinearGradient>
         </Pressable>
       </ScrollView>

@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { RovantaRadius, RovantaSpacing, RovantaTypography } from '@/config/theme';
 import { SettingsPageShell } from '@/features/settings/components/SettingsPageShell';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
+import { useTranslation } from '@/i18n/useTranslation';
 
 const rovantaLogo = require('../../../assets/images/rovanta-logo.png');
 
@@ -19,10 +20,11 @@ const LEGAL_LINKS: readonly { label: string; url: string }[] = [
 
 export default function AboutRovantaScreen(): React.ReactElement {
   const { colors } = useRovantaTheme();
+  const { t } = useTranslation();
   const appVersion = Constants.expoConfig?.version ?? '1.0.0';
 
   return (
-    <SettingsPageShell title="About ROVANTA" subtitle="Tanzania's trusted mobility marketplace">
+    <SettingsPageShell title={t('about_title')} subtitle={t('about_sub')}>
       <View
         style={[
           styles.heroCard,

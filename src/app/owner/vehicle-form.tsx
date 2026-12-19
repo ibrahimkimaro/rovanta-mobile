@@ -23,11 +23,13 @@ import {
 } from '@/features/owner/hooks/useVehicleForm';
 import { SettingsPageShell } from '@/features/settings/components/SettingsPageShell';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
+import { useTranslation } from '@/i18n/useTranslation';
 
 export default function OwnerVehicleFormScreen(): React.ReactElement {
   const params = useLocalSearchParams<{ vehicleId?: string }>();
   const vehicleId = typeof params.vehicleId === 'string' ? params.vehicleId : undefined;
   const { colors } = useRovantaTheme();
+  const { t } = useTranslation();
   const f = useVehicleForm(vehicleId);
 
   const [catOpen, setCatOpen] = useState(false);
@@ -41,16 +43,16 @@ export default function OwnerVehicleFormScreen(): React.ReactElement {
 
   return (
     <SettingsPageShell
-      title={f.isEdit ? 'Edit Vehicle' : 'Add New Vehicle'}
-      subtitle={
-        f.isEdit ? 'Update listing details & pricing' : 'Publish a vehicle to your ROVANTA fleet'
-      }
+      title={f.isEdit ? t('owner_edit_vehicle') : t('owner_add_vehicle')}
+      subtitle={t('owner_vehicle_form_sub')}
       error={f.formError}
     >
       {/* Vehicle Photo Upload Card */}
       <View style={[styles.card, { backgroundColor: colors.bgCard, borderColor: colors.border }]}>
         <View style={styles.photoHeader}>
-          <Text style={[styles.sectionLabel, { color: colors.textSecondary }]}>Vehicle Photo</Text>
+          <Text style={[styles.sectionLabel, { color: colors.textSecondary }]}>
+            {t('owner_vehicle_photos')}
+          </Text>
           <Text style={[styles.sizeHint, { color: colors.textMuted }]}>
             Any frame · Auto-compressed HD
           </Text>
@@ -92,7 +94,7 @@ export default function OwnerVehicleFormScreen(): React.ReactElement {
       {/* Vehicle Details Card */}
       <View style={[styles.card, { backgroundColor: colors.bgCard, borderColor: colors.border }]}>
         <FormInput
-          label="Listing Title"
+          label={t('owner_vehicle_title')}
           value={f.title}
           onChangeText={f.setTitle}
           placeholder="e.g. Toyota Land Cruiser Prado TXL"

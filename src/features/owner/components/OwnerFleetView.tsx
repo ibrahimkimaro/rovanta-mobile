@@ -18,12 +18,14 @@ import { RovantaRadius, RovantaSpacing, RovantaTypography } from '@/config/theme
 import { useOwnerDashboard } from '@/features/owner/hooks/useOwnerDashboard';
 import type { OwnerVehicle } from '@/features/owner/schemas/owner-schemas';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
+import { useTranslation } from '@/i18n/useTranslation';
 import { formatTzs } from '@/lib/format';
 import { sendSmsMessage } from '@/lib/sms-service';
 import { useAuthStore } from '@/store/auth-store';
 
 export function OwnerFleetView(): React.ReactElement {
   const { colors } = useRovantaTheme();
+  const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const {
     fleet,
@@ -88,7 +90,7 @@ export function OwnerFleetView(): React.ReactElement {
                     { color: item.is_available ? colors.successText : colors.warning },
                   ]}
                 >
-                  {item.is_available ? 'Live' : 'Paused'}
+                  {item.is_available ? t('live') : t('paused')}
                 </Text>
               </View>
             </View>
@@ -120,7 +122,7 @@ export function OwnerFleetView(): React.ReactElement {
                 style={[styles.actionBtn, { backgroundColor: colors.bgInput, borderColor: colors.border }]}
               >
                 <Ionicons name="create-outline" size={15} color={colors.textPrimary} />
-                <Text style={[styles.actionText, { color: colors.textPrimary }]}>Edit</Text>
+                <Text style={[styles.actionText, { color: colors.textPrimary }]}>{t('edit')}</Text>
               </Pressable>
 
               <Pressable
@@ -199,7 +201,7 @@ export function OwnerFleetView(): React.ReactElement {
             accessibilityLabel="Add new vehicle"
           >
             <Ionicons name="add" size={18} color={colors.accentOnPrimary} />
-            <Text style={[styles.addBtnText, { color: colors.accentOnPrimary }]}>Add</Text>
+            <Text style={[styles.addBtnText, { color: colors.accentOnPrimary }]}>{t('add')}</Text>
           </Pressable>
         </View>
       </View>
