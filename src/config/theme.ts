@@ -38,7 +38,7 @@ export interface RovantaPalette {
 }
 
 export const DarkPalette: RovantaPalette = {
-  // True MyRydeLink Obsidian Monochrome (matching website dark mode)
+  // True RideFlare Obsidian Monochrome (matching website dark mode)
   bgPrimary: '#09090B',
   bgSecondary: '#111113',
   bgElevated: '#141417',
@@ -78,7 +78,7 @@ export const DarkPalette: RovantaPalette = {
 };
 
 export const LightPalette: RovantaPalette = {
-  // Crisp MyRydeLink Monochrome Light (matching website light mode)
+  // Crisp RideFlare Monochrome Light (matching website light mode)
   bgPrimary: '#F7F7F8',
   bgSecondary: '#EFEFF1',
   bgElevated: '#FFFFFF',

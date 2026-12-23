@@ -59,7 +59,7 @@ export function SignOutDialog({
             <Ionicons name="log-out-outline" size={26} color={colors.danger} />
           </View>
 
-          <Text style={[styles.title, { color: colors.textPrimary }]}>Leave MyRydeLink?</Text>
+          <Text style={[styles.title, { color: colors.textPrimary }]}>Leave RideFlare?</Text>
           <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
             Review your active session before signing out. Your saved preferences stay safe on your
             account.
@@ -75,7 +75,7 @@ export function SignOutDialog({
             <UserAvatar avatarUrl={avatarUrl} fullName={fullName} size={44} />
             <View style={styles.previewText}>
               <Text style={[styles.previewName, { color: colors.textPrimary }]} numberOfLines={1}>
-                {fullName ?? 'MyRydeLink Member'}
+                {fullName ?? 'RideFlare Member'}
               </Text>
               <Text
                 style={[styles.previewEmail, { color: colors.textSecondary }]}

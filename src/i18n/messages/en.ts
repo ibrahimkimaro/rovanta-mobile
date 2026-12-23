@@ -72,10 +72,10 @@ export const enMessages = {
   menu_preferences_sub: 'Light/Dark theme, booking & chat alerts',
   menu_help: 'Help Center',
   menu_help_sub: 'FAQs, WhatsApp & email support',
-  menu_about: 'About MyRydeLink',
+  menu_about: 'About RideFlare',
   menu_about_sub: 'App version, mission & legal policies',
   sign_out: 'Sign Out',
-  sign_out_title: 'Sign out of MyRydeLink?',
+  sign_out_title: 'Sign out of RideFlare?',
   sign_out_stay: 'Stay Signed In',
 
   // Owner Home, Fleet & Add Vehicle
@@ -168,11 +168,11 @@ export const enMessages = {
   agreements_title: 'Rental Agreements',
   agreements_sub: 'Digital contracts & OTP signatures',
 
-  // MyRydeLink AI
-  ai_title: 'MyRydeLink AI',
+  // RideFlare AI
+  ai_title: 'RideFlare AI',
   ai_subtitle: 'Live vehicles, drivers, bookings & NIDA guide',
-  ai_placeholder: 'Ask MyRydeLink AI anything...',
-  ai_thinking: 'MyRydeLink AI is checking live data...',
+  ai_placeholder: 'Ask RideFlare AI anything...',
+  ai_thinking: 'RideFlare AI is checking live data...',
   ai_full_access: 'Full Access',
   ai_private: 'Private',
 
@@ -194,7 +194,7 @@ export const enMessages = {
   preferences_sub: 'Theme, language & alert controls',
   help_title: 'Help Center',
   help_sub: 'FAQs, WhatsApp & email support',
-  about_title: 'About MyRydeLink',
+  about_title: 'About RideFlare',
   about_sub: 'App version, mission & legal policies',
 
   // Theme Transition

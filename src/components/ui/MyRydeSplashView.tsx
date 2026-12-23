@@ -15,7 +15,8 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
 
-const myRydeMark = require('../../../assets/images/myrydelink-mark.png');
+const rideFlareLogoLight = require('../../../assets/images/rideflare-logo.png');
+const rideFlareLogoDark = require('../../../assets/images/rideflare-logo-dark.png');
 
 interface MyRydeSplashViewProps {
   overlay?: boolean;
@@ -55,14 +56,11 @@ export function MyRydeSplashView({ overlay = false }: MyRydeSplashViewProps): Re
   }));
 
   const bgGradient: readonly [string, string, string] = isDark
-    ? ['#050811', '#0A1428', '#060912']
-    : ['#F5F9FF', '#FFFFFF', '#EEF5FF'];
+    ? ['#08090C', '#101217', '#08090C']
+    : ['#FAF9F6', '#FFFFFF', '#F5F4F0'];
 
-  const primaryWordColor = isDark ? '#FFFFFF' : '#041B4D';
-  const rydeWordColor = isDark ? '#2190FF' : '#0068FF';
-  const taglineColor = isDark ? '#CBD5E1' : '#1E3A6D';
-  const mutedCaptionColor = isDark ? 'rgba(148, 163, 184, 0.82)' : '#64748B';
-  const lineColor = isDark ? 'rgba(33, 144, 255, 0.55)' : 'rgba(0, 104, 255, 0.45)';
+  const flareColor = isDark ? '#F4562A' : '#E84D25';
+  const mutedCaptionColor = isDark ? 'rgba(161, 161, 170, 0.85)' : '#64748B';
 
   return (
     <Animated.View
@@ -71,100 +69,53 @@ export function MyRydeSplashView({ overlay = false }: MyRydeSplashViewProps): Re
       style={[styles.wrapper, overlay && styles.overlay]}
     >
       <LinearGradient colors={bgGradient} style={styles.container}>
-        {/* Ambient Brand Glow */}
+        {/* Ambient Flare Glow */}
         <Animated.View
           pointerEvents="none"
           style={[
             styles.ambientHalo,
             {
               backgroundColor: isDark
-                ? 'rgba(24, 128, 255, 0.14)'
-                : 'rgba(0, 104, 255, 0.08)',
+                ? 'rgba(244, 86, 42, 0.11)'
+                : 'rgba(232, 77, 37, 0.07)',
             },
             haloStyle,
           ]}
         />
 
-        {/* Center Brand Lockup */}
+        {/* Center RideFlare Full Lockup */}
         <Animated.View entering={FadeInDown.duration(420)} style={styles.centerBlock}>
-          <View
-            style={[
-              styles.emblemCard,
-              {
-                borderColor: isDark
-                  ? 'rgba(255, 255, 255, 0.22)'
-                  : 'rgba(4, 27, 77, 0.09)',
-                shadowColor: isDark ? '#1D8BFF' : '#041B4D',
-              },
-            ]}
-          >
-            <Image
-              source={myRydeMark}
-              style={styles.emblemImage}
-              resizeMode="contain"
-              accessibilityLabel="MyRydeLink Emblem"
-            />
-          </View>
-
-          <View style={styles.wordmarkWrap}>
-            <Text style={styles.wordmark} accessibilityRole="header">
-              <Text style={{ color: primaryWordColor }}>My</Text>
-              <Text style={{ color: rydeWordColor }}>Ryde</Text>
-              <Text style={{ color: primaryWordColor }}>Link</Text>
-            </Text>
-
-            <View style={styles.taglineRow}>
-              <View style={[styles.taglineRule, { backgroundColor: lineColor }]} />
-              <Text style={[styles.taglineText, { color: taglineColor }]}>
-                Every Ride. One Connection.
-              </Text>
-              <View style={[styles.taglineRule, { backgroundColor: lineColor }]} />
-            </View>
-          </View>
+          <Image
+            source={isDark ? rideFlareLogoDark : rideFlareLogoLight}
+            style={styles.logoLockup}
+            resizeMode="contain"
+            accessibilityLabel="RideFlare — Community · Vehicles · Drivers · Renters"
+          />
         </Animated.View>
 
-        {/* Bottom Mobility Pill & Smooth Progress Bar */}
+        {/* Bottom Mobility Pill & Flare Progress Bar */}
         <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom + 20, 34) }]}>
-          <View
-            style={[
-              styles.pillarsPill,
-              {
-                backgroundColor: isDark
-                  ? 'rgba(255, 255, 255, 0.06)'
-                  : 'rgba(4, 27, 77, 0.05)',
-                borderColor: isDark
-                  ? 'rgba(255, 255, 255, 0.12)'
-                  : 'rgba(4, 27, 77, 0.10)',
-              },
-            ]}
-          >
-            <Text style={[styles.pillarsText, { color: isDark ? '#E2E8F0' : '#0F295C' }]}>
-              DRIVE <Text style={{ color: rydeWordColor }}>•</Text> RIDE{' '}
-              <Text style={{ color: rydeWordColor }}>•</Text> RENT
-            </Text>
-          </View>
-
           <View
             style={[
               styles.progressTrack,
               {
                 backgroundColor: isDark
                   ? 'rgba(255, 255, 255, 0.10)'
-                  : 'rgba(4, 27, 77, 0.10)',
+                  : 'rgba(20, 22, 24, 0.10)',
               },
             ]}
           >
             <Animated.View
               style={[
                 styles.progressFill,
-                { backgroundColor: rydeWordColor },
+                { backgroundColor: flareColor },
                 barStyle,
               ]}
             />
           </View>
 
           <Text style={[styles.regionCaption, { color: mutedCaptionColor }]}>
-            TANZANIA MOBILITY &amp; FLEET NETWORK
+            TANZANIA MOBILITY COMMUNITY
           </Text>
         </View>
       </LinearGradient>
@@ -192,56 +143,18 @@ const styles = StyleSheet.create({
   },
   ambientHalo: {
     position: 'absolute',
-    width: 300,
-    height: 300,
-    borderRadius: 150,
+    width: 310,
+    height: 310,
+    borderRadius: 155,
   },
   centerBlock: {
     alignItems: 'center',
-  },
-  emblemCard: {
-    width: 156,
-    height: 88,
-    borderRadius: 26,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    alignItems: 'center',
     justifyContent: 'center',
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.18,
-    shadowRadius: 24,
-    elevation: 10,
+    width: '100%',
   },
-  emblemImage: {
-    width: 122,
-    height: 48,
-  },
-  wordmarkWrap: {
-    alignItems: 'center',
-    marginTop: 22,
-  },
-  wordmark: {
-    fontSize: 36,
-    fontWeight: '900',
-    letterSpacing: -0.7,
-    lineHeight: 42,
-  },
-  taglineRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    marginTop: 8,
-  },
-  taglineRule: {
-    width: 24,
-    height: 2,
-    borderRadius: 2,
-  },
-  taglineText: {
-    fontSize: 13,
-    fontWeight: '600',
-    fontStyle: 'italic',
-    letterSpacing: 0.2,
+  logoLockup: {
+    width: 276,
+    height: 86,
   },
   footer: {
     position: 'absolute',
@@ -249,21 +162,10 @@ const styles = StyleSheet.create({
     right: 28,
     bottom: 0,
     alignItems: 'center',
-    gap: 12,
-  },
-  pillarsPill: {
-    paddingHorizontal: 16,
-    paddingVertical: 6,
-    borderRadius: 999,
-    borderWidth: 1,
-  },
-  pillarsText: {
-    fontSize: 10.5,
-    fontWeight: '800',
-    letterSpacing: 2.2,
+    gap: 10,
   },
   progressTrack: {
-    width: 128,
+    width: 132,
     height: 3.5,
     borderRadius: 999,
     overflow: 'hidden',
@@ -275,6 +177,6 @@ const styles = StyleSheet.create({
   regionCaption: {
     fontSize: 9.5,
     fontWeight: '700',
-    letterSpacing: 1.8,
+    letterSpacing: 2.0,
   },
 });

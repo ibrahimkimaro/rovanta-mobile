@@ -74,10 +74,10 @@ export const swMessages: Record<TranslationKey, string> = {
   menu_preferences_sub: 'Mwanga/Giza, arifa za safari na ujumbe',
   menu_help: 'Kituo cha Msaada',
   menu_help_sub: 'Maswali, WhatsApp na msaada wa barua pepe',
-  menu_about: 'Kuhusu MyRydeLink',
+  menu_about: 'Kuhusu RideFlare',
   menu_about_sub: 'Toleo la app, dhamira na sera za kisheria',
   sign_out: 'Toka Kwenye Akaunti',
-  sign_out_title: 'Utoke kwenye MyRydeLink?',
+  sign_out_title: 'Utoke kwenye RideFlare?',
   sign_out_stay: 'Baki Ndani',
 
   // Mmiliki - Nyumbani, Magari na Ongeza Gari
@@ -170,11 +170,11 @@ export const swMessages: Record<TranslationKey, string> = {
   agreements_title: 'Mikataba ya Ukodishaji',
   agreements_sub: 'Mikataba ya kidijitali na saini ya OTP',
 
-  // MyRydeLink AI
-  ai_title: 'MyRydeLink AI',
+  // RideFlare AI
+  ai_title: 'RideFlare AI',
   ai_subtitle: 'Magari, madereva, safari na mwongozo wa NIDA',
-  ai_placeholder: 'Uliza MyRydeLink AI chochote...',
-  ai_thinking: 'MyRydeLink AI inatafuta taarifa...',
+  ai_placeholder: 'Uliza RideFlare AI chochote...',
+  ai_thinking: 'RideFlare AI inatafuta taarifa...',
   ai_full_access: 'Ruhusa Kamili',
   ai_private: 'Binafsi',
 
@@ -196,7 +196,7 @@ export const swMessages: Record<TranslationKey, string> = {
   preferences_sub: 'Mwanga/Giza, lugha na mipangilio ya arifa',
   help_title: 'Kituo cha Msaada',
   help_sub: 'Maswali, WhatsApp na msaada wa barua pepe',
-  about_title: 'Kuhusu MyRydeLink',
+  about_title: 'Kuhusu RideFlare',
   about_sub: 'Toleo la app, dhamira na sera za kisheria',
 
   // Mwanga / Giza

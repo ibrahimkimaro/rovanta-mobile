@@ -19,7 +19,7 @@ export function resolveMediaUrl(url?: string | null): string | null {
   if (!url || !url.trim()) return null;
   const trimmed = url.trim();
 
-  // Auto-heal private Cloudflare R2 S3 API URLs through MyRydeLink's cached public media proxy
+  // Auto-heal private Cloudflare R2 S3 API URLs through RideFlare's cached public media proxy
   const r2Marker = '.r2.cloudflarestorage.com/';
   const r2Idx = trimmed.indexOf(r2Marker);
   if (r2Idx !== -1) {

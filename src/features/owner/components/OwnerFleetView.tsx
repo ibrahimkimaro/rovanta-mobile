@@ -45,7 +45,7 @@ export function OwnerFleetView(): React.ReactElement {
       const name = vehicle.title ?? 'this vehicle';
       Alert.alert(
         'Delete Vehicle?',
-        `Remove "${name}" from your MyRydeLink fleet? This cannot be undone.`,
+        `Remove "${name}" from your RideFlare fleet? This cannot be undone.`,
         [
           { text: 'Cancel', style: 'cancel' },
           {
@@ -184,7 +184,7 @@ export function OwnerFleetView(): React.ReactElement {
                   const link = `https://rovanta-kappa.vercel.app/owners/${user.id}`;
                   void sendSmsMessage(
                     [],
-                    `View my verified MyRydeLink vehicle fleet and book directly: ${link}`
+                    `View my verified RideFlare vehicle fleet and book directly: ${link}`
                   );
                 }}
                 style={[styles.iconActionBtn, { backgroundColor: colors.bgCard, borderColor: colors.border }]}

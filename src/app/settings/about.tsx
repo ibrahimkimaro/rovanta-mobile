@@ -1,13 +1,12 @@
 import React from 'react';
-import { Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 import { Ionicons } from '@expo/vector-icons';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { RovantaRadius, RovantaSpacing, RovantaTypography } from '@/config/theme';
 import { SettingsPageShell } from '@/features/settings/components/SettingsPageShell';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
 import { useTranslation } from '@/i18n/useTranslation';
-
-const myRydeMark = require('../../../assets/images/myrydelink-mark.png');
 
 const LEGAL_LINKS: readonly { label: string; url: string }[] = [
   { label: 'Terms & Privacy (PDPA 2022)', url: 'https://rovanta-kappa.vercel.app/legal' },
@@ -15,15 +14,13 @@ const LEGAL_LINKS: readonly { label: string; url: string }[] = [
     label: 'Booking & Refund Protection',
     url: 'https://rovanta-kappa.vercel.app/legal/protection',
   },
-  { label: 'Contact MyRydeLink Tanzania', url: 'https://rovanta-kappa.vercel.app/contact' },
+  { label: 'Contact RideFlare Tanzania', url: 'https://rovanta-kappa.vercel.app/contact' },
 ];
 
 export default function AboutRovantaScreen(): React.ReactElement {
-  const { colors, isDark } = useRovantaTheme();
+  const { colors } = useRovantaTheme();
   const { t } = useTranslation();
   const appVersion = Constants.expoConfig?.version ?? '1.0.0';
-  const primaryWord = isDark ? '#FFFFFF' : '#041B4D';
-  const rydeWord = isDark ? '#2190FF' : '#0068FF';
 
   return (
     <SettingsPageShell title={t('about_title')} subtitle={t('about_sub')}>
@@ -33,17 +30,7 @@ export default function AboutRovantaScreen(): React.ReactElement {
           { backgroundColor: colors.bgCard, borderColor: colors.border },
         ]}
       >
-        <View style={styles.logoBadge}>
-          <Image source={myRydeMark} style={styles.logo} resizeMode="contain" />
-        </View>
-        <Text style={styles.brand}>
-          <Text style={{ color: primaryWord }}>My</Text>
-          <Text style={{ color: rydeWord }}>Ryde</Text>
-          <Text style={{ color: primaryWord }}>Link</Text>
-        </Text>
-        <Text style={[styles.tagline, { color: colors.textSecondary }]}>
-          EVERY RIDE · ONE CONNECTION
-        </Text>
+        <BrandLogo size="lg" />
         <View style={[styles.versionPill, { backgroundColor: colors.bgInput }]}>
           <Text style={[styles.versionText, { color: colors.textSecondary }]}>
             Mobile v{appVersion}
@@ -59,7 +46,7 @@ export default function AboutRovantaScreen(): React.ReactElement {
       >
         <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>Our Mission</Text>
         <Text style={[styles.body, { color: colors.textSecondary }]}>
-          MyRydeLink connects renters with verified vehicle owners and licensed professional drivers
+          RideFlare connects renters with verified vehicle owners and licensed professional drivers
           across Dar es Salaam, Arusha, Zanzibar, Mwanza, Dodoma, and nationwide — built with
           transparent TZS pricing, encrypted communication, and PDPA 2022 data privacy.
         </Text>

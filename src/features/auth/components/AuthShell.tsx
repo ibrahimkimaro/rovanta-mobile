@@ -59,7 +59,7 @@ export function AuthShell({
             <Ionicons name="arrow-back" size={19} color={colors.textPrimary} />
           </Pressable>
         ) : (
-          <BrandLogo size="md" subtitle="DRIVE · RIDE · RENT" />
+          <BrandLogo size="md" />
         )}
         <ThemeToggleButton />
       </View>

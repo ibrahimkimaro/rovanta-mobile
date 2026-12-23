@@ -195,7 +195,7 @@ export function useAccountSettings() {
       return;
     }
     void biometric
-      .authenticate(`Confirm ${biometric.label} to enable MyRydeLink quick unlock`)
+      .authenticate(`Confirm ${biometric.label} to enable RideFlare quick unlock`)
       .then((res) => {
         if (res.success) {
           void setBiometricEnabled(true);

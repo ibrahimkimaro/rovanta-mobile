@@ -2,7 +2,10 @@ import React from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
 
-const myRydeMark = require('../../../assets/images/myrydelink-mark.png');
+const rideFlareLogoLight = require('../../../assets/images/rideflare-logo.png');
+const rideFlareLogoDark = require('../../../assets/images/rideflare-logo-dark.png');
+const rideFlareMarkLight = require('../../../assets/images/rideflare-mark.png');
+const rideFlareMarkDark = require('../../../assets/images/rideflare-mark-dark.png');
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg';
@@ -17,73 +20,44 @@ export function BrandLogo({
 }: BrandLogoProps): React.ReactElement {
   const { isDark, colors } = useRovantaTheme();
 
-  const badgeW = size === 'sm' ? 44 : size === 'lg' ? 76 : 56;
-  const badgeH = size === 'sm' ? 28 : size === 'lg' ? 46 : 34;
-  const markW = size === 'sm' ? 34 : size === 'lg' ? 60 : 44;
-  const markH = size === 'sm' ? 15 : size === 'lg' ? 25 : 19;
-  const fontSize = size === 'sm' ? 17 : size === 'lg' ? 26 : 20;
-
-  const primaryWord = isDark ? '#FFFFFF' : '#041B4D';
-  const rydeWord = isDark ? '#2190FF' : '#0068FF';
+  const fullW = size === 'sm' ? 128 : size === 'lg' ? 210 : 158;
+  const fullH = size === 'sm' ? 38 : size === 'lg' ? 62 : 46;
+  const markSize = size === 'sm' ? 32 : size === 'lg' ? 54 : 40;
 
   return (
-    <View style={styles.row}>
-      <View
-        style={[
-          styles.badge,
-          {
-            width: badgeW,
-            height: badgeH,
-            borderRadius: size === 'lg' ? 14 : 10,
-            borderColor: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(4,27,77,0.10)',
-          },
-        ]}
-      >
-        <Image
-          source={myRydeMark}
-          style={{ width: markW, height: markH }}
-          resizeMode="contain"
-          accessibilityLabel="MyRydeLink"
-        />
-      </View>
-
+    <View style={styles.wrap}>
       {showWordmark ? (
-        <View>
-          <Text style={[styles.wordmark, { fontSize }]}>
-            <Text style={{ color: primaryWord }}>MY </Text>
-            <Text style={{ color: rydeWord }}>RIDE </Text>
-            <Text style={{ color: primaryWord }}>LINK</Text>
-          </Text>
-          {subtitle ? (
-            <Text style={[styles.subtitle, { color: colors.textMuted }]}>{subtitle}</Text>
-          ) : null}
-        </View>
+        <Image
+          source={isDark ? rideFlareLogoDark : rideFlareLogoLight}
+          style={{ width: fullW, height: fullH }}
+          resizeMode="contain"
+          accessibilityLabel="RideFlare"
+        />
+      ) : (
+        <Image
+          source={isDark ? rideFlareMarkDark : rideFlareMarkLight}
+          style={{ width: markSize, height: markSize }}
+          resizeMode="contain"
+          accessibilityLabel="RideFlare"
+        />
+      )}
+      {subtitle ? (
+        <Text style={[styles.subtitle, { color: colors.textMuted }]}>{subtitle}</Text>
       ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  badge: {
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    alignItems: 'center',
+  wrap: {
+    alignItems: 'flex-start',
     justifyContent: 'center',
-  },
-  wordmark: {
-    fontWeight: '900',
-    letterSpacing: 1.2,
   },
   subtitle: {
     fontSize: 9.5,
     fontWeight: '700',
     letterSpacing: 1.3,
     textTransform: 'uppercase',
-    marginTop: 1,
+    marginTop: 2,
   },
 });

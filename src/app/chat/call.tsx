@@ -70,7 +70,7 @@ export default function ActiveCallScreen(): React.ReactElement {
           <View style={styles.topBlock}>
             <View style={styles.encBadge}>
               <Ionicons name="lock-closed" size={12} color="#D4D4D8" />
-              <Text style={styles.encText}>Encrypted MyRydeLink Call</Text>
+              <Text style={styles.encText}>Encrypted RideFlare Call</Text>
             </View>
 
             <UserAvatar
@@ -80,7 +80,7 @@ export default function ActiveCallScreen(): React.ReactElement {
               borderWidth={2.5}
               borderColor="rgba(255,255,255,0.4)"
             />
-            <Text style={styles.peerName}>{call.peer?.name ?? 'MyRydeLink Member'}</Text>
+            <Text style={styles.peerName}>{call.peer?.name ?? 'RideFlare Member'}</Text>
             <Text style={styles.status}>{statusText}</Text>
           </View>
 

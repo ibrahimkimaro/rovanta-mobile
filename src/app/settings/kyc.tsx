@@ -81,7 +81,7 @@ export default function KycSettingsScreen(): React.ReactElement {
           Status: {status.replace(/_/g, ' ')}
         </Text>
         <Text style={[styles.statusSub, { color: colors.textSecondary }]}>
-          Every NIDA and driving licence upload is reviewed manually by an authorised MyRydeLink
+          Every NIDA and driving licence upload is reviewed manually by an authorised RideFlare
           administrator and encrypted at rest.
         </Text>
 

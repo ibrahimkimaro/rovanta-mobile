@@ -78,7 +78,7 @@ export function useAgreements() {
         input.bookingId,
         {
           otp_code: input.code.trim(),
-          signer_name: user?.full_name ?? 'MyRydeLink Member',
+          signer_name: user?.full_name ?? 'RideFlare Member',
         },
         controller.signal
       );

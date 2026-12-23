@@ -195,7 +195,7 @@ export default function AccountTabScreen(): React.ReactElement {
             />
             <View style={styles.heroInfo}>
               <Text style={[styles.name, { color: colors.textPrimary }]} numberOfLines={1}>
-                {user?.full_name ?? 'MyRydeLink Member'}
+                {user?.full_name ?? 'RideFlare Member'}
               </Text>
               <Text style={[styles.email, { color: colors.textSecondary }]} numberOfLines={1}>
                 {user?.email ?? ''}

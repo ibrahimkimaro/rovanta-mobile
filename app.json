@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "MyRydeLink",
+    "name": "RideFlare",
     "slug": "rovanta-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -29,11 +29,11 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#FFFFFF",
-          "image": "./assets/images/myrydelink-splash.png",
-          "imageWidth": 250,
+          "image": "./assets/images/rideflare-splash.png",
+          "imageWidth": 260,
           "dark": {
-            "backgroundColor": "#FFFFFF",
-            "image": "./assets/images/myrydelink-splash.png"
+            "backgroundColor": "#09090B",
+            "image": "./assets/images/rideflare-splash-dark.png"
           }
         }
       ],
@@ -41,7 +41,7 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Allow MyRydeLink to use Face ID for fast, secure sign-in."
+          "faceIDPermission": "Allow RideFlare to use Face ID for fast, secure sign-in."
         }
       ],
       "expo-maps",

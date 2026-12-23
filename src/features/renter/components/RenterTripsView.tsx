@@ -35,7 +35,7 @@ export function RenterTripsView(): React.ReactElement {
       ? new Date(item.end_date)
       : new Date(start.getTime() + 4 * 3600_000);
     const res = await addTripToCalendar({
-      title: `MyRydeLink Trip: ${item.vehicle_title ?? 'Vehicle Rental'}`,
+      title: `RideFlare Trip: ${item.vehicle_title ?? 'Vehicle Rental'}`,
       startDate: Number.isNaN(start.getTime()) ? new Date() : start,
       endDate: Number.isNaN(end.getTime()) ? new Date(Date.now() + 7200_000) : end,
       location: item.pickup_city ?? 'Tanzania',
@@ -45,7 +45,7 @@ export function RenterTripsView(): React.ReactElement {
   }, []);
 
   const handleShareSms = useCallback(async (item: OwnerBooking) => {
-    const body = `MyRydeLink Trip Update: ${item.vehicle_title ?? 'Vehicle Rental'} (Ref: ${item.booking_ref ?? item.id}), Pickup: ${item.pickup_city ?? 'Tanzania'}, Status: ${item.status.toUpperCase()}.`;
+    const body = `RideFlare Trip Update: ${item.vehicle_title ?? 'Vehicle Rental'} (Ref: ${item.booking_ref ?? item.id}), Pickup: ${item.pickup_city ?? 'Tanzania'}, Status: ${item.status.toUpperCase()}.`;
     const res = await sendSmsMessage([], body);
     if (!res.sent) {
       Alert.alert('SMS', res.message);

@@ -30,13 +30,13 @@ export default function LoginScreen(): React.ReactElement {
   return (
     <AuthShell
       title="Welcome back"
-      subtitle="Sign in to your MyRydeLink account."
+      subtitle="Sign in to your RideFlare account."
       noScroll
       error={formError}
       footer={
         <View style={styles.footerRow}>
           <Text style={[styles.footerMuted, { color: colors.textSecondary }]}>
-            New to MyRydeLink?{' '}
+            New to RideFlare?{' '}
           </Text>
           <Link href="/(auth)/register" asChild>
             <Pressable hitSlop={8}>
