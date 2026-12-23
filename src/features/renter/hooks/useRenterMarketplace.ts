@@ -30,6 +30,7 @@ export function useRenterMarketplace() {
   const [search, setSearch] = useState('');
   const [selectedCity, setSelectedCity] = useState<string>('All');
   const [pricingFilter, setPricingFilter] = useState<RenterPricingFilter>('all');
+  const [isManualRefreshing, setIsManualRefreshing] = useState(false);
 
   const vehiclesQuery = useQuery({
     queryKey: ['renter', 'vehicles'],
@@ -47,7 +48,7 @@ export function useRenterMarketplace() {
     queryKey: ['owner', 'bookings'],
     queryFn: ({ signal }) => fetchOwnerBookings(signal),
     enabled,
-    refetchInterval: 8_000,
+    refetchInterval: 20_000,
     refetchIntervalInBackground: false,
   });
 
@@ -55,7 +56,7 @@ export function useRenterMarketplace() {
     queryKey: ['notifications', 'summary'],
     queryFn: ({ signal }) => fetchNotificationsSummary(signal),
     enabled,
-    refetchInterval: 10_000,
+    refetchInterval: 25_000,
     refetchIntervalInBackground: false,
   });
 
@@ -120,13 +121,18 @@ export function useRenterMarketplace() {
     [bookingsQuery.data, user?.id]
   );
 
-  const refreshAll = useCallback(() => {
-    void Promise.all([
-      vehiclesQuery.refetch(),
-      driversQuery.refetch(),
-      bookingsQuery.refetch(),
-      notificationsQuery.refetch(),
-    ]);
+  const refreshAll = useCallback(async () => {
+    setIsManualRefreshing(true);
+    try {
+      await Promise.all([
+        vehiclesQuery.refetch(),
+        driversQuery.refetch(),
+        bookingsQuery.refetch(),
+        notificationsQuery.refetch(),
+      ]);
+    } finally {
+      setIsManualRefreshing(false);
+    }
   }, [vehiclesQuery, driversQuery, bookingsQuery, notificationsQuery]);
 
   return {
@@ -145,7 +151,7 @@ export function useRenterMarketplace() {
     isLoadingVehicles: vehiclesQuery.isLoading,
     isLoadingDrivers: driversQuery.isLoading,
     isLoadingTrips: bookingsQuery.isLoading,
-    isRefreshing: vehiclesQuery.isRefetching || driversQuery.isRefetching || bookingsQuery.isRefetching,
+    isRefreshing: isManualRefreshing,
     refreshAll,
   };
 }

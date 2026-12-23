@@ -19,6 +19,7 @@ export function useDriverConsole() {
   const enabled = Boolean(accessToken);
 
   const [availabilityError, setAvailabilityError] = useState<string | null>(null);
+  const [isManualRefreshing, setIsManualRefreshing] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -154,13 +155,18 @@ export function useDriverConsole() {
     [availabilityMutation, isOnline]
   );
 
-  const refresh = useCallback(() => {
+  const refresh = useCallback(async () => {
     setAvailabilityError(null);
-    void Promise.all([
-      dashboardQuery.refetch(),
-      bookingsQuery.refetch(),
-      notificationsQuery.refetch(),
-    ]);
+    setIsManualRefreshing(true);
+    try {
+      await Promise.all([
+        dashboardQuery.refetch(),
+        bookingsQuery.refetch(),
+        notificationsQuery.refetch(),
+      ]);
+    } finally {
+      setIsManualRefreshing(false);
+    }
   }, [dashboardQuery, bookingsQuery, notificationsQuery]);
 
   const handleRequestDecision = useCallback(
@@ -182,7 +188,7 @@ export function useDriverConsole() {
     trips: allDriverBookings,
     unreadNotifications: notificationsQuery.data?.unread_count ?? 0,
     isLoading: dashboardQuery.isLoading || bookingsQuery.isLoading,
-    isRefreshing: dashboardQuery.isRefetching || bookingsQuery.isRefetching,
+    isRefreshing: isManualRefreshing,
     isTogglingOnline: availabilityMutation.isPending,
     busyRequestId: decisionMutation.isPending ? decisionMutation.variables?.bookingId : null,
     availabilityError,

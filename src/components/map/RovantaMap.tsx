@@ -89,13 +89,13 @@ export function RovantaMap({
     () =>
       routeCoordinates.length >= 2
         ? [
-            {
-              id: 'active-route',
-              coordinates: [...routeCoordinates],
-              color: routeColor,
-              width: 5,
-            },
-          ]
+          {
+            id: 'active-route',
+            coordinates: [...routeCoordinates],
+            color: routeColor,
+            width: 5,
+          },
+        ]
         : [],
     [routeCoordinates, routeColor]
   );

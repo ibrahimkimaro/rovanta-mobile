@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -14,11 +13,10 @@ import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { ThemeToggleButton } from '@/components/ui/ThemeToggleButton';
 import { RovantaRadius, RovantaSpacing, RovantaTypography } from '@/config/theme';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
-
-const rovantaLogo = require('../../../../assets/images/rovanta-logo.png');
 
 interface AuthShellProps {
   title: string;
@@ -61,13 +59,7 @@ export function AuthShell({
             <Ionicons name="arrow-back" size={19} color={colors.textPrimary} />
           </Pressable>
         ) : (
-          <View style={styles.brandRow}>
-            <Image source={rovantaLogo} style={styles.logo} resizeMode="contain" />
-            <View>
-              <Text style={[styles.brandTitle, { color: colors.textPrimary }]}>MyRydeLink</Text>
-              <Text style={[styles.brandSub, { color: colors.accent }]}>DRIVE · RIDE · RENT</Text>
-            </View>
-          </View>
+          <BrandLogo size="md" subtitle="DRIVE · RIDE · RENT" />
         )}
         <ThemeToggleButton />
       </View>

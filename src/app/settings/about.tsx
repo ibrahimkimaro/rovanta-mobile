@@ -7,7 +7,7 @@ import { SettingsPageShell } from '@/features/settings/components/SettingsPageSh
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
 import { useTranslation } from '@/i18n/useTranslation';
 
-const rovantaLogo = require('../../../assets/images/rovanta-logo.png');
+const myRydeMark = require('../../../assets/images/myrydelink-mark.png');
 
 const LEGAL_LINKS: readonly { label: string; url: string }[] = [
   { label: 'Terms & Privacy (PDPA 2022)', url: 'https://rovanta-kappa.vercel.app/legal' },
@@ -19,9 +19,11 @@ const LEGAL_LINKS: readonly { label: string; url: string }[] = [
 ];
 
 export default function AboutRovantaScreen(): React.ReactElement {
-  const { colors } = useRovantaTheme();
+  const { colors, isDark } = useRovantaTheme();
   const { t } = useTranslation();
   const appVersion = Constants.expoConfig?.version ?? '1.0.0';
+  const primaryWord = isDark ? '#FFFFFF' : '#041B4D';
+  const rydeWord = isDark ? '#2190FF' : '#0068FF';
 
   return (
     <SettingsPageShell title={t('about_title')} subtitle={t('about_sub')}>
@@ -31,10 +33,16 @@ export default function AboutRovantaScreen(): React.ReactElement {
           { backgroundColor: colors.bgCard, borderColor: colors.border },
         ]}
       >
-        <Image source={rovantaLogo} style={styles.logo} resizeMode="contain" />
-        <Text style={[styles.brand, { color: colors.textPrimary }]}>MyRydeLink</Text>
+        <View style={styles.logoBadge}>
+          <Image source={myRydeMark} style={styles.logo} resizeMode="contain" />
+        </View>
+        <Text style={styles.brand}>
+          <Text style={{ color: primaryWord }}>My</Text>
+          <Text style={{ color: rydeWord }}>Ryde</Text>
+          <Text style={{ color: primaryWord }}>Link</Text>
+        </Text>
         <Text style={[styles.tagline, { color: colors.textSecondary }]}>
-          DRIVE · RIDE · RENT · TANZANIA
+          EVERY RIDE · ONE CONNECTION
         </Text>
         <View style={[styles.versionPill, { backgroundColor: colors.bgInput }]}>
           <Text style={[styles.versionText, { color: colors.textSecondary }]}>
@@ -91,8 +99,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
   },
-  logo: { width: 72, height: 72, borderRadius: 18, marginBottom: 4 },
-  brand: { fontSize: 22, fontWeight: '800', letterSpacing: 2.2 },
+  logoBadge: {
+    width: 104,
+    height: 60,
+    borderRadius: 18,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: 'rgba(4, 27, 77, 0.10)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 4,
+  },
+  logo: { width: 80, height: 32 },
+  brand: { fontSize: 25, fontWeight: '900', letterSpacing: -0.5 },
   tagline: { fontSize: 11, fontWeight: '700', letterSpacing: 1.4 },
   versionPill: {
     marginTop: 6,

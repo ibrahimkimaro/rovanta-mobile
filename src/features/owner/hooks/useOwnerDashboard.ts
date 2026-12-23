@@ -18,6 +18,7 @@ export function useOwnerDashboard() {
   const enabled = Boolean(accessToken);
 
   const [actionError, setActionError] = useState<string | null>(null);
+  const [isManualRefreshing, setIsManualRefreshing] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -36,7 +37,7 @@ export function useOwnerDashboard() {
     queryKey: ['owner', 'bookings'],
     queryFn: ({ signal }) => fetchOwnerBookings(signal),
     enabled,
-    refetchInterval: 8_000,
+    refetchInterval: 20_000,
     refetchIntervalInBackground: false,
   });
 
@@ -44,7 +45,7 @@ export function useOwnerDashboard() {
     queryKey: ['notifications', 'summary'],
     queryFn: ({ signal }) => fetchNotificationsSummary(signal),
     enabled,
-    refetchInterval: 10_000,
+    refetchInterval: 25_000,
     refetchIntervalInBackground: false,
   });
 
@@ -143,7 +144,7 @@ export function useOwnerDashboard() {
   }, [fleet, ownerBookings]);
 
   const isLoading = fleetQuery.isLoading || bookingsQuery.isLoading;
-  const isRefreshing = fleetQuery.isRefetching || bookingsQuery.isRefetching;
+  const isRefreshing = isManualRefreshing;
   const errorMessage =
     actionError ??
     (fleetQuery.error
@@ -152,13 +153,18 @@ export function useOwnerDashboard() {
         ? mapApiError(bookingsQuery.error).message
         : null);
 
-  const refresh = useCallback(() => {
+  const refresh = useCallback(async () => {
     setActionError(null);
-    void Promise.all([
-      fleetQuery.refetch(),
-      bookingsQuery.refetch(),
-      notificationsQuery.refetch(),
-    ]);
+    setIsManualRefreshing(true);
+    try {
+      await Promise.all([
+        fleetQuery.refetch(),
+        bookingsQuery.refetch(),
+        notificationsQuery.refetch(),
+      ]);
+    } finally {
+      setIsManualRefreshing(false);
+    }
   }, [fleetQuery, bookingsQuery, notificationsQuery]);
 
   const handleBookingDecision = useCallback(

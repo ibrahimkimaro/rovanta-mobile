@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useAuthStore } from '@/store/auth-store';
 import { fetchBookingAgreements, fetchFinanceOverview } from '../api/finance-api';
@@ -6,6 +6,7 @@ import { fetchBookingAgreements, fetchFinanceOverview } from '../api/finance-api
 export function usePayments() {
   const accessToken = useAuthStore((s) => s.accessToken);
   const enabled = Boolean(accessToken);
+  const [isManualRefreshing, setIsManualRefreshing] = useState(false);
 
   const overviewQuery = useQuery({
     queryKey: ['finance', 'overview'],
@@ -34,8 +35,13 @@ export function usePayments() {
   const payableTzs = overviewQuery.data?.payable_balance_tzs ?? overviewQuery.data?.total_earned_tzs ?? 0;
   const owedTzs = overviewQuery.data?.amount_owed_tzs ?? overviewQuery.data?.pending_settlements_tzs ?? 0;
 
-  const refresh = useCallback(() => {
-    void Promise.all([overviewQuery.refetch(), bookingsQuery.refetch()]);
+  const refresh = useCallback(async () => {
+    setIsManualRefreshing(true);
+    try {
+      await Promise.all([overviewQuery.refetch(), bookingsQuery.refetch()]);
+    } finally {
+      setIsManualRefreshing(false);
+    }
   }, [overviewQuery, bookingsQuery]);
 
   return {
@@ -45,7 +51,7 @@ export function usePayments() {
     owedTzs,
     totalBookingVolumeTzs,
     isLoading: overviewQuery.isLoading && bookingsQuery.isLoading,
-    isRefreshing: overviewQuery.isRefetching || bookingsQuery.isRefetching,
+    isRefreshing: isManualRefreshing,
     refresh,
   };
 }

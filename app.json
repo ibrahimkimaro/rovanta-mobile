@@ -29,8 +29,12 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#FFFFFF",
-          "image": "./assets/images/myrydelink-logo.png",
-          "imageWidth": 180
+          "image": "./assets/images/myrydelink-splash.png",
+          "imageWidth": 250,
+          "dark": {
+            "backgroundColor": "#FFFFFF",
+            "image": "./assets/images/myrydelink-splash.png"
+          }
         }
       ],
       "expo-secure-store",

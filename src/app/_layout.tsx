@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
+import { MyRydeSplashView } from '@/components/ui/MyRydeSplashView';
 import { OfflineBanner } from '@/components/ui/OfflineBanner';
 import { ThemeTransitionOverlay } from '@/components/ui/ThemeTransitionOverlay';
 import { GlobalRealtimeBridge } from '@/features/chat/components/GlobalRealtimeBridge';
@@ -23,19 +24,19 @@ export default function RootLayout(): React.ReactElement {
   const hydrateTheme = useThemeStore((s) => s.hydrateTheme);
   const hydrateLanguage = useLanguageStore((s) => s.hydrateLanguage);
   const { colors, isDark } = useRovantaTheme();
+  const [minSplashElapsed, setMinSplashElapsed] = useState(false);
 
   useEffect(() => {
+    void SplashScreen.hideAsync();
+    const timer = setTimeout(() => setMinSplashElapsed(true), 850);
     wireNetworkManager();
     void hydrateTheme();
     void hydrateLanguage();
     void hydrateAuth();
+    return () => clearTimeout(timer);
   }, [hydrateAuth, hydrateLanguage, hydrateTheme]);
 
-  useEffect(() => {
-    if (isAuthHydrated) {
-      void SplashScreen.hideAsync();
-    }
-  }, [isAuthHydrated]);
+  const showLaunchSplash = !isAuthHydrated || !minSplashElapsed;
 
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.bgPrimary }}>
@@ -125,6 +126,7 @@ export default function RootLayout(): React.ReactElement {
               />
             </Stack>
             <GlobalRealtimeBridge />
+            {showLaunchSplash ? <MyRydeSplashView overlay /> : null}
             <ThemeTransitionOverlay />
           </ErrorBoundary>
         </QueryClientProvider>

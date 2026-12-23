@@ -1,7 +1,6 @@
 import React, { useCallback } from 'react';
 import {
   FlatList,
-  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -12,14 +11,13 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BrandButton } from '@/components/ui/BrandButton';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { ThemeToggleButton } from '@/components/ui/ThemeToggleButton';
 import { RovantaRadius, RovantaSpacing, RovantaTypography } from '@/config/theme';
 import { OnboardingSlide } from '@/features/onboarding/components/OnboardingSlide';
 import type { OnboardingSlideItem } from '@/features/onboarding/data/slides';
 import { useOnboarding } from '@/features/onboarding/hooks/useOnboarding';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
-
-const rovantaLogo = require('../../assets/images/rovanta-logo.png');
 
 export default function OnboardingScreen(): React.ReactElement {
   const { width } = useWindowDimensions();
@@ -50,10 +48,7 @@ export default function OnboardingScreen(): React.ReactElement {
     <LinearGradient colors={[...colors.gradientHero]} style={styles.root}>
       <SafeAreaView style={styles.safe}>
         <View style={styles.header}>
-          <View style={styles.brandRow}>
-            <Image source={rovantaLogo} style={styles.logo} resizeMode="contain" />
-            <Text style={[styles.brandName, { color: colors.textPrimary }]}>MyRydeLink</Text>
-          </View>
+          <BrandLogo size="sm" />
           <View style={styles.headerActions}>
             {!isLastSlide ? (
               <Pressable onPress={handleSkip} hitSlop={12} disabled={isCompleting}>

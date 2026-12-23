@@ -18,6 +18,7 @@ export function useConversations() {
   const [search, setSearch] = useState('');
   const [onlineIds, setOnlineIds] = useState<string[]>([]);
   const [liveList, setLiveList] = useState<ConversationSummary[]>([]);
+  const [isManualRefreshing, setIsManualRefreshing] = useState(false);
 
   const query = useQuery({
     queryKey: ['chat', 'conversations'],
@@ -99,8 +100,13 @@ export function useConversations() {
     );
   }, [liveList, search]);
 
-  const refresh = useCallback(() => {
-    void query.refetch();
+  const refresh = useCallback(async () => {
+    setIsManualRefreshing(true);
+    try {
+      await query.refetch();
+    } finally {
+      setIsManualRefreshing(false);
+    }
   }, [query]);
 
   return {
@@ -109,7 +115,7 @@ export function useConversations() {
     search,
     setSearch,
     isLoading: query.isLoading,
-    isRefreshing: query.isRefetching,
+    isRefreshing: isManualRefreshing,
     refresh,
   };
 }

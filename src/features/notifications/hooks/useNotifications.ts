@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useAuthStore } from '@/store/auth-store';
@@ -44,6 +44,7 @@ export function useNotifications() {
   const user = useAuthStore((s) => s.user);
   const accessToken = useAuthStore((s) => s.accessToken);
   const queryClient = useQueryClient();
+  const [isManualRefreshing, setIsManualRefreshing] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -106,13 +107,22 @@ export function useNotifications() {
     [readOneMutation, user?.account_type]
   );
 
+  const refresh = useCallback(async () => {
+    setIsManualRefreshing(true);
+    try {
+      await query.refetch();
+    } finally {
+      setIsManualRefreshing(false);
+    }
+  }, [query]);
+
   return {
     notifications: query.data?.notifications ?? [],
     unreadCount: query.data?.unread_count ?? 0,
     isLoading: query.isLoading,
-    isRefreshing: query.isRefetching,
+    isRefreshing: isManualRefreshing,
     isBusy: readAllMutation.isPending || clearAllMutation.isPending,
-    refresh: () => void query.refetch(),
+    refresh,
     handlePressNotification,
     handleMarkAllRead: () => readAllMutation.mutate(),
     handleClearAll: () => clearAllMutation.mutate(),

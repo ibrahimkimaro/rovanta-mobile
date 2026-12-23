@@ -18,6 +18,7 @@ export function useAgreements() {
   const [otpCode, setOtpCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [isManualRefreshing, setIsManualRefreshing] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -107,10 +108,19 @@ export function useAgreements() {
     [otpCode, signMutation]
   );
 
+  const refresh = useCallback(async () => {
+    setIsManualRefreshing(true);
+    try {
+      await query.refetch();
+    } finally {
+      setIsManualRefreshing(false);
+    }
+  }, [query]);
+
   return {
     agreements: query.data ?? [],
     isLoading: query.isLoading,
-    isRefreshing: query.isRefetching,
+    isRefreshing: isManualRefreshing,
     signingBookingId,
     setSigningBookingId,
     otpCode,
@@ -118,7 +128,7 @@ export function useAgreements() {
     error,
     notice,
     isBusy: generateMutation.isPending || otpMutation.isPending || signMutation.isPending,
-    refresh: () => void query.refetch(),
+    refresh,
     handleGenerate: (id: string) => {
       setError(null);
       setNotice(null);
