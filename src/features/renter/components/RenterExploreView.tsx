@@ -16,10 +16,12 @@ import { ListSkeleton } from '@/components/ui/SkeletonCard';
 import { VehicleImage } from '@/components/ui/VehicleImage';
 import { RovantaRadius, RovantaSpacing, RovantaTypography } from '@/config/theme';
 import { HomeHeader } from '@/features/owner/components/HomeHeader';
+import { formatTravelScopeBadge } from '@/features/owner/constants/vehicle-options';
 import type { OwnerVehicle } from '@/features/owner/schemas/owner-schemas';
 import {
   TANZANIA_CITIES,
   useRenterMarketplace,
+  type RenterPricingFilter,
 } from '@/features/renter/hooks/useRenterMarketplace';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
 import { useTranslation } from '@/i18n/useTranslation';
@@ -27,13 +29,16 @@ import { formatTzs } from '@/lib/format';
 
 export function RenterExploreView(): React.ReactElement {
   const { colors } = useRovantaTheme();
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+  const isSw = language === 'sw';
   const {
     user,
     search,
     setSearch,
     selectedCity,
     setSelectedCity,
+    pricingFilter,
+    setPricingFilter,
     vehicles,
     unreadNotifications,
     isLoadingVehicles,
@@ -81,6 +86,36 @@ export function RenterExploreView(): React.ReactElement {
               {item.transmission ? ` · ${item.transmission}` : ''}
               {item.seats ? ` · ${item.seats} seats` : ''}
             </Text>
+
+            {/* Travel Area & Flexible Rates Badges */}
+            <View style={styles.badgeRow}>
+              <View style={[styles.scopeBadge, { backgroundColor: colors.bgInput }]}>
+                <Ionicons name="compass-outline" size={11} color={colors.textSecondary} />
+                <Text style={[styles.scopeBadgeText, { color: colors.textSecondary }]}>
+                  {formatTravelScopeBadge(
+                    item.travel_scope,
+                    item.city,
+                    item.allowed_regions,
+                    item.excluded_regions
+                  )}
+                </Text>
+              </View>
+              {(item.hourly_rate_tzs ?? 0) > 0 ? (
+                <View style={[styles.scopeBadge, { backgroundColor: colors.accentMuted }]}>
+                  <Text style={[styles.scopeBadgeText, { color: colors.accent }]}>
+                    {formatTzs(item.hourly_rate_tzs ?? 0)}/hr
+                  </Text>
+                </View>
+              ) : null}
+              {(item.per_km_rate_tzs ?? 0) > 0 ? (
+                <View style={[styles.scopeBadge, { backgroundColor: colors.successMuted }]}>
+                  <Text style={[styles.scopeBadgeText, { color: colors.successText }]}>
+                    {formatTzs(item.per_km_rate_tzs ?? 0)}/km
+                  </Text>
+                </View>
+              ) : null}
+            </View>
+
             <Text style={[styles.price, { color: colors.textPrimary }]}>
               {formatTzs(item.daily_rate_tzs)}
               <Text style={[styles.perDay, { color: colors.textMuted }]}> / day</Text>
@@ -128,6 +163,47 @@ export function RenterExploreView(): React.ReactElement {
         </Pressable>
       </View>
 
+      {/* Customer Need / Pricing Mode Filter */}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.chipsRow}
+      >
+        {(
+          [
+            { key: 'all', label: isSw ? 'Zote' : 'All Needs' },
+            { key: 'hourly', label: isSw ? 'Kwa Saa' : 'Hourly Rate' },
+            { key: 'per_km', label: isSw ? 'Kwa KM / Mizigo' : 'Per-KM / Moving' },
+            { key: 'moving', label: isSw ? 'Kuhamisha / Cargo' : 'Moving & Cargo' },
+          ] as readonly { key: RenterPricingFilter; label: string }[]
+        ).map((f) => {
+          const active = pricingFilter === f.key;
+          return (
+            <Pressable
+              key={f.key}
+              onPress={() => setPricingFilter(f.key)}
+              style={[
+                styles.chip,
+                {
+                  backgroundColor: active ? colors.accent : colors.bgCard,
+                  borderColor: active ? colors.accent : colors.border,
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  styles.chipText,
+                  { color: active ? colors.accentOnPrimary : colors.textPrimary },
+                ]}
+              >
+                {f.label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+
+      {/* Destination Region Filter (respects Owner include/exclude limits) */}
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -153,7 +229,7 @@ export function RenterExploreView(): React.ReactElement {
                   { color: active ? colors.accentOnPrimary : colors.textPrimary },
                 ]}
               >
-                {city}
+                {city === 'All' ? (isSw ? 'Mikoa Yote' : 'Any Region') : city}
               </Text>
             </Pressable>
           );
@@ -237,6 +313,16 @@ const styles = StyleSheet.create({
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   title: { fontSize: 15.5, fontWeight: '800', flex: 1 },
   meta: { fontSize: 12 },
+  badgeRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 2 },
+  scopeBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+    borderRadius: 999,
+  },
+  scopeBadgeText: { fontSize: 10.5, fontWeight: '700' },
   price: { fontSize: 15, fontWeight: '800', marginTop: 3 },
   perDay: { fontSize: 12, fontWeight: '500' },
   emptyCard: {

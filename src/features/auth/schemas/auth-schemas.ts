@@ -31,6 +31,7 @@ export type UserPublic = z.infer<typeof UserPublicSchema>;
 
 export const AuthResponseSchema = z.object({
   access_token: z.string().min(1),
+  refresh_token: z.string().nullable().optional(),
   chat_token: z.string().min(1),
   session_timeout_seconds: z.number().optional(),
   expires_at: z.number().nullable().optional(),
@@ -62,6 +63,7 @@ export type GenericStatusResponse = z.infer<typeof GenericStatusResponseSchema>;
 
 export const PersistedSessionSchema = z.object({
   accessToken: z.string().min(1),
+  refreshToken: z.string().nullable().optional(),
   chatToken: z.string().min(1),
   user: UserPublicSchema,
 });

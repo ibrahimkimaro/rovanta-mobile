@@ -64,7 +64,7 @@ export function AuthShell({
           <View style={styles.brandRow}>
             <Image source={rovantaLogo} style={styles.logo} resizeMode="contain" />
             <View>
-              <Text style={[styles.brandTitle, { color: colors.textPrimary }]}>ROVANTA</Text>
+              <Text style={[styles.brandTitle, { color: colors.textPrimary }]}>MyRydeLink</Text>
               <Text style={[styles.brandSub, { color: colors.accent }]}>DRIVE · RIDE · RENT</Text>
             </View>
           </View>

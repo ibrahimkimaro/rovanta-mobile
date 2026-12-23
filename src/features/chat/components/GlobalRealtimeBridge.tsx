@@ -66,7 +66,7 @@ export function GlobalRealtimeBridge(): React.ReactElement | null {
         const callId = typeof data.callId === 'string' ? data.callId : '';
         const callerId = typeof data.callerId === 'string' ? data.callerId : '';
         const callerName =
-          typeof data.callerName === 'string' ? data.callerName : 'ROVANTA Caller';
+          typeof data.callerName === 'string' ? data.callerName : 'MyRydeLink Caller';
         const media = data.media === 'video' ? 'video' : 'audio';
         if (!callId) return;
 

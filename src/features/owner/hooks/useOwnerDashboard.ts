@@ -36,18 +36,22 @@ export function useOwnerDashboard() {
     queryKey: ['owner', 'bookings'],
     queryFn: ({ signal }) => fetchOwnerBookings(signal),
     enabled,
+    refetchInterval: 8_000,
+    refetchIntervalInBackground: false,
   });
 
   const notificationsQuery = useQuery({
     queryKey: ['notifications', 'summary'],
     queryFn: ({ signal }) => fetchNotificationsSummary(signal),
     enabled,
+    refetchInterval: 10_000,
+    refetchIntervalInBackground: false,
   });
 
   const statusMutation = useMutation({
     mutationFn: async (input: {
       bookingId: string;
-      status: 'CONFIRMED' | 'REJECTED' | 'CANCELLED';
+      status: 'OWNER_APPROVED' | 'CANCELLED';
     }) => {
       abortRef.current?.abort();
       const controller = new AbortController();
@@ -122,7 +126,11 @@ export function useOwnerDashboard() {
       ['requested', 'pending'].includes(b.status.toLowerCase())
     ).length;
     const totalRevenueTzs = ownerBookings
-      .filter((b) => ['confirmed', 'completed', 'active'].includes(b.status.toLowerCase()))
+      .filter((b) =>
+        ['owner_approved', 'ready_for_handover', 'confirmed', 'completed', 'active'].includes(
+          b.status.toLowerCase()
+        )
+      )
       .reduce((sum, b) => sum + b.total_amount_tzs, 0);
 
     return {
@@ -154,7 +162,7 @@ export function useOwnerDashboard() {
   }, [fleetQuery, bookingsQuery, notificationsQuery]);
 
   const handleBookingDecision = useCallback(
-    (bookingId: string, status: 'CONFIRMED' | 'REJECTED') => {
+    (bookingId: string, status: 'OWNER_APPROVED' | 'CANCELLED') => {
       if (statusMutation.isPending) return;
       statusMutation.mutate({ bookingId, status });
     },

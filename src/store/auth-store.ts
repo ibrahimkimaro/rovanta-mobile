@@ -1,11 +1,13 @@
 import { Image } from 'expo-image';
 import { create } from 'zustand';
 import {
+  AuthResponseSchema,
   PersistedSessionSchema,
   type AuthResponse,
   type UserPublic,
   type VerificationChallenge,
 } from '@/features/auth/schemas/auth-schemas';
+import { Env } from '@/config/env';
 import { resolveMediaUrl } from '@/lib/format';
 import {
   deleteSecureItem,
@@ -23,6 +25,7 @@ interface AuthState {
   biometricUnlocked: boolean;
   savedEmail: string | null;
   accessToken: string | null;
+  refreshToken: string | null;
   chatToken: string | null;
   user: UserPublic | null;
   pendingChallenge: VerificationChallenge | null;
@@ -52,6 +55,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   biometricUnlocked: false,
   savedEmail: null,
   accessToken: null,
+  refreshToken: null,
   chatToken: null,
   user: null,
   pendingChallenge: null,
@@ -75,9 +79,38 @@ export const useAuthStore = create<AuthState>((set) => ({
         biometricUnlocked: !biometricEnabled,
         savedEmail,
         accessToken: session?.accessToken ?? null,
+        refreshToken: session?.refreshToken ?? null,
         chatToken: session?.chatToken ?? null,
         user: session?.user ?? null,
       });
+
+      // Forever mobile session refresh in background (uses refreshToken if accessToken aged)
+      if (session?.accessToken || session?.refreshToken) {
+        void fetch(`${Env.apiBaseUrl}/api/auth/session/refresh`, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            'X-Client-Platform': 'mobile',
+            ...(session.accessToken ? { Authorization: `Bearer ${session.accessToken}` } : {}),
+            ...(session.refreshToken ? { 'X-Refresh-Token': session.refreshToken } : {}),
+          },
+          body: JSON.stringify(
+            session.refreshToken ? { refresh_token: session.refreshToken } : {}
+          ),
+        })
+          .then(async (res) => {
+            if (!res.ok) return;
+            const json: unknown = await res.json();
+            const parsed = AuthResponseSchema.safeParse(json);
+            if (parsed.success) {
+              await useAuthStore.getState().setSession(parsed.data);
+            }
+          })
+          .catch(() => {
+            // Offline or server temporarily unreachable — keep local session intact
+          });
+      }
     } catch (err: unknown) {
       console.warn('[auth-store] Hydration error:', err);
       set({ isHydrated: true });
@@ -90,8 +123,11 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
 
   setSession: async (auth, options) => {
+    const prevRefresh = useAuthStore.getState().refreshToken;
+    const nextRefresh = auth.refresh_token ?? prevRefresh ?? null;
     await setSecureJson(StorageKeys.SESSION, {
       accessToken: auth.access_token,
+      refreshToken: nextRefresh,
       chatToken: auth.chat_token,
       user: auth.user,
     });
@@ -104,6 +140,7 @@ export const useAuthStore = create<AuthState>((set) => ({
 
     set((prev) => ({
       accessToken: auth.access_token,
+      refreshToken: nextRefresh,
       chatToken: auth.chat_token,
       user: auth.user,
       savedEmail: auth.user.email,
@@ -123,6 +160,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     if (state.accessToken && state.chatToken) {
       await setSecureJson(StorageKeys.SESSION, {
         accessToken: state.accessToken,
+        refreshToken: state.refreshToken,
         chatToken: state.chatToken,
         user,
       });

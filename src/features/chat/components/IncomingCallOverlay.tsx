@@ -48,7 +48,7 @@ export function IncomingCallOverlay(): React.ReactElement | null {
             {incoming.caller.name}
           </Text>
           <Text style={[styles.encrypted, { color: colors.textMuted }]}>
-            End-to-end encrypted via ROVANTA
+            End-to-end encrypted via MyRydeLink
           </Text>
 
           <View style={styles.actions}>

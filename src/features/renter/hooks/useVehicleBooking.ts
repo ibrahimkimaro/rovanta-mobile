@@ -115,10 +115,10 @@ export function useVehicleBooking(vehicleId?: string) {
         controller.signal
       );
     },
-    onSuccess: async () => {
+    onSuccess: async (created) => {
       setError(null);
       await queryClient.invalidateQueries({ queryKey: ['owner', 'bookings'] });
-      router.replace('/(app)/bookings');
+      router.replace({ pathname: '/bookings/[id]', params: { id: created.id } });
     },
     onError: (err: unknown) => {
       const mapped = mapApiError(err);

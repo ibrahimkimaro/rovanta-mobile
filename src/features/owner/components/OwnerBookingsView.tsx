@@ -9,6 +9,7 @@ import {
   type ListRenderItemInfo,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import { ListSkeleton } from '@/components/ui/SkeletonCard';
 import { RovantaRadius, RovantaSpacing, RovantaTypography } from '@/config/theme';
 import { useOwnerDashboard } from '@/features/owner/hooks/useOwnerDashboard';
@@ -18,6 +19,7 @@ import { formatTzs } from '@/lib/format';
 
 export function OwnerBookingsView(): React.ReactElement {
   const { colors } = useRovantaTheme();
+  const router = useRouter();
   const { bookings, isLoading, isRefreshing, busyBookingId, refresh, handleBookingDecision } =
     useOwnerDashboard();
 
@@ -29,14 +31,17 @@ export function OwnerBookingsView(): React.ReactElement {
       const isBusy = busyBookingId === item.id;
 
       return (
-        <View style={[styles.card, { backgroundColor: colors.bgCard, borderColor: colors.border }]}>
+        <Pressable
+          onPress={() => router.push({ pathname: '/bookings/[id]', params: { id: item.id } })}
+          style={[styles.card, { backgroundColor: colors.bgCard, borderColor: colors.border }]}
+        >
           <View style={styles.rowTop}>
             <Text style={[styles.title, { color: colors.textPrimary }]} numberOfLines={1}>
               {item.vehicle_title ?? 'Vehicle Rental'}
             </Text>
             <View style={[styles.statusPill, { backgroundColor: colors.accentMuted }]}>
               <Text style={[styles.statusText, { color: colors.accent }]}>
-                {item.status.toUpperCase()}
+                {item.status.replace(/_/g, ' ').toUpperCase()}
               </Text>
             </View>
           </View>
@@ -48,14 +53,19 @@ export function OwnerBookingsView(): React.ReactElement {
               {item.start_date} → {item.end_date}
             </Text>
           ) : null}
-          <Text style={[styles.amount, { color: colors.textPrimary }]}>
-            {formatTzs(item.total_amount_tzs)}
-          </Text>
+          <View style={styles.rowTop}>
+            <Text style={[styles.amount, { color: colors.textPrimary }]}>
+              {formatTzs(item.total_amount_tzs)}
+            </Text>
+            <Text style={[styles.meta, { color: colors.accent, fontWeight: '700' }]}>
+              Open Agreement & Payment →
+            </Text>
+          </View>
 
           {isPending ? (
             <View style={styles.actionsRow}>
               <Pressable
-                onPress={() => handleBookingDecision(item.id, 'CONFIRMED')}
+                onPress={() => handleBookingDecision(item.id, 'OWNER_APPROVED')}
                 disabled={isBusy}
                 style={[styles.actionBtn, { backgroundColor: colors.accent }]}
               >
@@ -64,7 +74,7 @@ export function OwnerBookingsView(): React.ReactElement {
                 </Text>
               </Pressable>
               <Pressable
-                onPress={() => handleBookingDecision(item.id, 'REJECTED')}
+                onPress={() => handleBookingDecision(item.id, 'CANCELLED')}
                 disabled={isBusy}
                 style={[
                   styles.actionBtn,
@@ -75,10 +85,10 @@ export function OwnerBookingsView(): React.ReactElement {
               </Pressable>
             </View>
           ) : null}
-        </View>
+        </Pressable>
       );
     },
-    [busyBookingId, colors, handleBookingDecision]
+    [busyBookingId, colors, handleBookingDecision, router]
   );
 
   return (

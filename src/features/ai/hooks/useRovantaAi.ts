@@ -60,7 +60,7 @@ export function useRovantaAi() {
     {
       id: 'welcome',
       role: 'assistant',
-      content: `Karibu${user?.full_name ? `, ${user.full_name.split(' ')[0]}` : ''}! I am ROVANTA AI. Ask me to find verified vehicles, locate nearby Pro Drivers, check your bookings, or guide you through NIDA verification.`,
+      content: `Karibu${user?.full_name ? `, ${user.full_name.split(' ')[0]}` : ''}! I am MyRydeLink AI. Ask me to find verified vehicles, locate nearby Pro Drivers, check your bookings, or guide you through NIDA verification.`,
     },
   ]);
   const [input, setInput] = useState('');

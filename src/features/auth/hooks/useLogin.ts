@@ -90,7 +90,7 @@ export function useLogin() {
 
   const handleBiometricUnlock = useCallback(async () => {
     setFormError(null);
-    const res = await biometric.authenticate('Unlock your ROVANTA account');
+    const res = await biometric.authenticate('Unlock your MyRydeLink account');
     if (res.success) {
       unlockWithBiometric();
       router.replace('/(app)/home');

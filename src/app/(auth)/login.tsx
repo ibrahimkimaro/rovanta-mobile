@@ -30,13 +30,13 @@ export default function LoginScreen(): React.ReactElement {
   return (
     <AuthShell
       title="Welcome back"
-      subtitle="Sign in to your ROVANTA account."
+      subtitle="Sign in to your MyRydeLink account."
       noScroll
       error={formError}
       footer={
         <View style={styles.footerRow}>
           <Text style={[styles.footerMuted, { color: colors.textSecondary }]}>
-            New to ROVANTA?{' '}
+            New to MyRydeLink?{' '}
           </Text>
           <Link href="/(auth)/register" asChild>
             <Pressable hitSlop={8}>

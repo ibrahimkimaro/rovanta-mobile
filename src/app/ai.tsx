@@ -49,7 +49,7 @@ export default function RovantaAiScreen(): React.ReactElement {
               <View style={styles.aiTagRow}>
                 <Ionicons name="hardware-chip-outline" size={13} color={colors.textSecondary} />
                 <Text style={[styles.aiTag, { color: colors.textSecondary }]}>
-                  ROVANTA AI{item.model ? ` · ${item.model}` : ''}
+                  MyRydeLink AI{item.model ? ` · ${item.model}` : ''}
                 </Text>
               </View>
             ) : null}
@@ -177,7 +177,7 @@ export default function RovantaAiScreen(): React.ReactElement {
           <View style={[styles.thinkingBar, { backgroundColor: colors.bgElevated }]}>
             <ActivityIndicator size="small" color={colors.accent} />
             <Text style={[styles.thinkingText, { color: colors.textSecondary }]}>
-              ROVANTA AI is checking live data...
+              MyRydeLink AI is checking live data...
             </Text>
           </View>
         ) : null}
@@ -212,7 +212,7 @@ export default function RovantaAiScreen(): React.ReactElement {
                 opacity: ai.input.trim() && !ai.isSending ? 1 : 0.45,
               },
             ]}
-            accessibilityLabel="Send prompt to ROVANTA AI"
+            accessibilityLabel="Send prompt to MyRydeLink AI"
           >
             <Ionicons name="arrow-up" size={20} color={colors.accentOnPrimary} />
           </Pressable>

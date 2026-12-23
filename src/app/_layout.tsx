@@ -119,6 +119,10 @@ export default function RootLayout(): React.ReactElement {
                 name="finance/agreements"
                 options={{ animation: 'slide_from_right' }}
               />
+              <Stack.Screen
+                name="bookings/[id]"
+                options={{ animation: 'slide_from_right' }}
+              />
             </Stack>
             <GlobalRealtimeBridge />
             <ThemeTransitionOverlay />

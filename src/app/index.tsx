@@ -7,7 +7,7 @@ import { RovantaSpacing } from '@/config/theme';
 import { useRovantaTheme } from '@/hooks/useRovantaTheme';
 import { useAuthStore } from '@/store/auth-store';
 
-const rovantaLogo = require('../../assets/images/rovanta-logo.png');
+const myRydeLogo = require('../../assets/images/myrydelink-logo.png');
 
 export default function EntryGateScreen(): React.ReactElement {
   const { colors } = useRovantaTheme();
@@ -20,8 +20,8 @@ export default function EntryGateScreen(): React.ReactElement {
     return (
       <LinearGradient colors={[...colors.gradientHero]} style={styles.container}>
         <Animated.View entering={FadeIn.duration(350)} style={styles.center}>
-          <Image source={rovantaLogo} style={styles.logo} resizeMode="contain" />
-          <Text style={[styles.brand, { color: colors.textPrimary }]}>ROVANTA</Text>
+          <Image source={myRydeLogo} style={styles.logo} resizeMode="contain" />
+          <Text style={[styles.brand, { color: colors.textPrimary }]}>MyRydeLink</Text>
           <View style={styles.spinnerWrap}>
             <ActivityIndicator size="small" color={colors.accent} />
           </View>

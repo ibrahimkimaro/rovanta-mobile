@@ -10,6 +10,7 @@ import {
   type ListRenderItemInfo,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import { ListSkeleton } from '@/components/ui/SkeletonCard';
 import { RovantaRadius, RovantaSpacing, RovantaTypography } from '@/config/theme';
 import type { OwnerBooking } from '@/features/owner/schemas/owner-schemas';
@@ -22,8 +23,9 @@ import { sendSmsMessage } from '@/lib/sms-service';
 
 export function RenterTripsView(): React.ReactElement {
   const { colors } = useRovantaTheme();
+  const router = useRouter();
   const { t } = useTranslation();
-  const { trips, isLoadingTrips, isRefreshing, refreshAll } = useRenterMarketplace();
+  const { trips, tripsError, isLoadingTrips, isRefreshing, refreshAll } = useRenterMarketplace();
 
   const keyExtractor = useCallback((item: OwnerBooking) => item.id, []);
 
@@ -33,7 +35,7 @@ export function RenterTripsView(): React.ReactElement {
       ? new Date(item.end_date)
       : new Date(start.getTime() + 4 * 3600_000);
     const res = await addTripToCalendar({
-      title: `ROVANTA Trip: ${item.vehicle_title ?? 'Vehicle Rental'}`,
+      title: `MyRydeLink Trip: ${item.vehicle_title ?? 'Vehicle Rental'}`,
       startDate: Number.isNaN(start.getTime()) ? new Date() : start,
       endDate: Number.isNaN(end.getTime()) ? new Date(Date.now() + 7200_000) : end,
       location: item.pickup_city ?? 'Tanzania',
@@ -43,7 +45,7 @@ export function RenterTripsView(): React.ReactElement {
   }, []);
 
   const handleShareSms = useCallback(async (item: OwnerBooking) => {
-    const body = `ROVANTA Trip Update: ${item.vehicle_title ?? 'Vehicle Rental'} (Ref: ${item.booking_ref ?? item.id}), Pickup: ${item.pickup_city ?? 'Tanzania'}, Status: ${item.status.toUpperCase()}.`;
+    const body = `MyRydeLink Trip Update: ${item.vehicle_title ?? 'Vehicle Rental'} (Ref: ${item.booking_ref ?? item.id}), Pickup: ${item.pickup_city ?? 'Tanzania'}, Status: ${item.status.toUpperCase()}.`;
     const res = await sendSmsMessage([], body);
     if (!res.sent) {
       Alert.alert('SMS', res.message);
@@ -52,14 +54,17 @@ export function RenterTripsView(): React.ReactElement {
 
   const renderItem = useCallback(
     ({ item }: ListRenderItemInfo<OwnerBooking>) => (
-      <View style={[styles.card, { backgroundColor: colors.bgCard, borderColor: colors.border }]}>
+      <Pressable
+        onPress={() => router.push({ pathname: '/bookings/[id]', params: { id: item.id } })}
+        style={[styles.card, { backgroundColor: colors.bgCard, borderColor: colors.border }]}
+      >
         <View style={styles.rowTop}>
           <Text style={[styles.title, { color: colors.textPrimary }]} numberOfLines={1}>
             {item.vehicle_title ?? 'Vehicle Rental'}
           </Text>
           <View style={[styles.statusPill, { backgroundColor: colors.accentMuted }]}>
             <Text style={[styles.statusText, { color: colors.accent }]}>
-              {item.status.toUpperCase()}
+              {item.status.replace(/_/g, ' ').toUpperCase()}
             </Text>
           </View>
         </View>
@@ -67,9 +72,14 @@ export function RenterTripsView(): React.ReactElement {
           Ref: {item.booking_ref ?? '—'}
           {item.pickup_city ? ` · ${item.pickup_city}` : ''}
         </Text>
-        <Text style={[styles.amount, { color: colors.textPrimary }]}>
-          {formatTzs(item.total_amount_tzs)}
-        </Text>
+        <View style={styles.rowTop}>
+          <Text style={[styles.amount, { color: colors.textPrimary }]}>
+            {formatTzs(item.total_amount_tzs)}
+          </Text>
+          <Text style={[styles.meta, { color: colors.accent, fontWeight: '700' }]}>
+            Agreement, Pay & PIN →
+          </Text>
+        </View>
         <View style={styles.tripActions}>
           <Pressable
             onPress={() => void handleSaveCalendar(item)}
@@ -90,9 +100,9 @@ export function RenterTripsView(): React.ReactElement {
             </Text>
           </Pressable>
         </View>
-      </View>
+      </Pressable>
     ),
-    [colors, handleSaveCalendar, handleShareSms]
+    [colors, handleSaveCalendar, handleShareSms, router, t]
   );
 
   return (
@@ -101,8 +111,22 @@ export function RenterTripsView(): React.ReactElement {
         <Text style={[styles.screenTitle, { color: colors.textPrimary }]}>
           {t('renter_my_trips')}
         </Text>
-        <Text style={[styles.count, { color: colors.textSecondary }]}>{trips.length} trips</Text>
+        <Text style={[styles.count, { color: colors.textSecondary }]}>{trips.length} requests</Text>
       </View>
+
+      {tripsError ? (
+        <View
+          style={[
+            styles.errorBanner,
+            { backgroundColor: colors.dangerMuted, borderColor: colors.danger },
+          ]}
+        >
+          <Text style={[styles.meta, { color: colors.dangerText, flex: 1 }]}>{tripsError}</Text>
+          <Pressable onPress={refreshAll}>
+            <Text style={[styles.meta, { color: colors.dangerText, fontWeight: '800' }]}>Retry</Text>
+          </Pressable>
+        </View>
+      ) : null}
 
       {isLoadingTrips ? (
         <ListSkeleton count={3} />
@@ -180,4 +204,14 @@ const styles = StyleSheet.create({
   },
   emptyTitle: { fontSize: 15, fontWeight: '700' },
   emptySub: { ...RovantaTypography.caption, textAlign: 'center' },
+  errorBanner: {
+    marginHorizontal: RovantaSpacing.lg,
+    marginBottom: 8,
+    padding: 10,
+    borderRadius: 10,
+    borderWidth: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
 });

@@ -31,8 +31,17 @@ export interface VehicleWritePayload {
   fuel_type: string;
   seats: number;
   city: string;
+  travel_scope: 'ALL_TANZANIA' | 'INCLUDE_REGIONS' | 'EXCLUDE_REGIONS' | 'CITY_ONLY';
+  allowed_regions: string[];
+  excluded_regions: string[];
   rental_mode: 'self_drive' | 'chauffeur' | 'both';
+  pricing_modes: string[];
   daily_rate_tzs: number;
+  hourly_rate_tzs?: number | null;
+  min_hours: number;
+  per_km_rate_tzs?: number | null;
+  base_trip_fee_tzs: number;
+  use_cases: string[];
   deposit_tzs: number;
   image_url: string;
   gallery_urls: string[];
@@ -125,7 +134,7 @@ export function fetchOwnerBookings(signal?: AbortSignal): Promise<OwnerBooking[]
 
 export function updateBookingStatusRequest(
   bookingId: string,
-  status: 'CONFIRMED' | 'REJECTED' | 'CANCELLED',
+  status: 'OWNER_APPROVED' | 'CANCELLED',
   signal?: AbortSignal
 ): Promise<OwnerBooking> {
   return apiPatch(

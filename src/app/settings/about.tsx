@@ -15,7 +15,7 @@ const LEGAL_LINKS: readonly { label: string; url: string }[] = [
     label: 'Booking & Refund Protection',
     url: 'https://rovanta-kappa.vercel.app/legal/protection',
   },
-  { label: 'Contact ROVANTA Tanzania', url: 'https://rovanta-kappa.vercel.app/contact' },
+  { label: 'Contact MyRydeLink Tanzania', url: 'https://rovanta-kappa.vercel.app/contact' },
 ];
 
 export default function AboutRovantaScreen(): React.ReactElement {
@@ -32,7 +32,7 @@ export default function AboutRovantaScreen(): React.ReactElement {
         ]}
       >
         <Image source={rovantaLogo} style={styles.logo} resizeMode="contain" />
-        <Text style={[styles.brand, { color: colors.textPrimary }]}>ROVANTA</Text>
+        <Text style={[styles.brand, { color: colors.textPrimary }]}>MyRydeLink</Text>
         <Text style={[styles.tagline, { color: colors.textSecondary }]}>
           DRIVE · RIDE · RENT · TANZANIA
         </Text>
@@ -51,7 +51,7 @@ export default function AboutRovantaScreen(): React.ReactElement {
       >
         <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>Our Mission</Text>
         <Text style={[styles.body, { color: colors.textSecondary }]}>
-          ROVANTA connects renters with verified vehicle owners and licensed professional drivers
+          MyRydeLink connects renters with verified vehicle owners and licensed professional drivers
           across Dar es Salaam, Arusha, Zanzibar, Mwanza, Dodoma, and nationwide — built with
           transparent TZS pricing, encrypted communication, and PDPA 2022 data privacy.
         </Text>

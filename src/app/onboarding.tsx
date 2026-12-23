@@ -52,7 +52,7 @@ export default function OnboardingScreen(): React.ReactElement {
         <View style={styles.header}>
           <View style={styles.brandRow}>
             <Image source={rovantaLogo} style={styles.logo} resizeMode="contain" />
-            <Text style={[styles.brandName, { color: colors.textPrimary }]}>ROVANTA</Text>
+            <Text style={[styles.brandName, { color: colors.textPrimary }]}>MyRydeLink</Text>
           </View>
           <View style={styles.headerActions}>
             {!isLastSlide ? (

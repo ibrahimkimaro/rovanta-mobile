@@ -203,7 +203,7 @@ export function useKycDocuments() {
       abortRef.current = controller;
       return requestDocumentDeletion(
         docId,
-        'User requested document removal under PDPA 2022 via ROVANTA Mobile.',
+        'User requested document removal under PDPA 2022 via MyRydeLink Mobile.',
         controller.signal
       );
     },

@@ -58,7 +58,7 @@ export function DriverOverviewView(): React.ReactElement {
     if (prevOnlineRef.current !== null && prevOnlineRef.current !== isOnline) {
       speakAlert(
         isOnline
-          ? 'You are now online on ROVANTA and ready to receive trip requests.'
+          ? 'You are now online on MyRydeLink and ready to receive trip requests.'
           : 'You are now offline.'
       );
     }
@@ -68,7 +68,7 @@ export function DriverOverviewView(): React.ReactElement {
   useEffect(() => {
     if (incomingRequests.length > prevReqCountRef.current) {
       speakAlert(
-        `New ROVANTA trip request received. You have ${incomingRequests.length} pending requests.`
+        `New MyRydeLink trip request received. You have ${incomingRequests.length} pending requests.`
       );
     }
     prevReqCountRef.current = incomingRequests.length;

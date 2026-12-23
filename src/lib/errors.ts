@@ -82,7 +82,7 @@ export function mapApiError(error: unknown): AppError {
 
     if (!error.response) {
       return new AppError(
-        'Unable to reach ROVANTA servers. Check your internet connection.',
+        'Unable to reach MyRydeLink servers. Check your internet connection.',
         'NETWORK_OFFLINE'
       );
     }
@@ -124,7 +124,7 @@ export function mapApiError(error: unknown): AppError {
     }
     if (status >= 500) {
       return new AppError(
-        serverMsg || 'ROVANTA is temporarily busy. Please try again shortly.',
+        serverMsg || 'MyRydeLink is temporarily busy. Please try again shortly.',
         'SERVER',
         { status }
       );

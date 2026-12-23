@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 import type { ZodType } from 'zod';
@@ -13,6 +14,8 @@ export const StorageKeys = {
 
 export type StorageKey = (typeof StorageKeys)[keyof typeof StorageKeys];
 
+const FALLBACK_PREFIX = 'rovanta_fallback_';
+
 export async function setSecureItem(key: StorageKey, value: string): Promise<void> {
   if (Platform.OS === 'web') {
     if (typeof window !== 'undefined' && window.sessionStorage) {
@@ -20,9 +23,15 @@ export async function setSecureItem(key: StorageKey, value: string): Promise<voi
     }
     return;
   }
-  await SecureStore.setItemAsync(key, value, {
-    keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
-  });
+  try {
+    await SecureStore.setItemAsync(key, value, {
+      keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
+    });
+    await AsyncStorage.removeItem(`${FALLBACK_PREFIX}${key}`).catch(() => {});
+  } catch (err: unknown) {
+    console.warn(`[storage] SecureStore.setItemAsync fallback for "${key}":`, err);
+    await AsyncStorage.setItem(`${FALLBACK_PREFIX}${key}`, value);
+  }
 }
 
 export async function getSecureItem(key: StorageKey): Promise<string | null> {
@@ -32,7 +41,17 @@ export async function getSecureItem(key: StorageKey): Promise<string | null> {
     }
     return null;
   }
-  return SecureStore.getItemAsync(key);
+  try {
+    const val = await SecureStore.getItemAsync(key);
+    if (val !== null) return val;
+  } catch (err: unknown) {
+    console.warn(`[storage] SecureStore.getItemAsync fallback for "${key}":`, err);
+  }
+  try {
+    return await AsyncStorage.getItem(`${FALLBACK_PREFIX}${key}`);
+  } catch {
+    return null;
+  }
 }
 
 export async function deleteSecureItem(key: StorageKey): Promise<void> {
@@ -42,7 +61,10 @@ export async function deleteSecureItem(key: StorageKey): Promise<void> {
     }
     return;
   }
-  await SecureStore.deleteItemAsync(key);
+  await Promise.all([
+    SecureStore.deleteItemAsync(key).catch(() => {}),
+    AsyncStorage.removeItem(`${FALLBACK_PREFIX}${key}`).catch(() => {}),
+  ]);
 }
 
 export async function getValidatedSecureJson<T>(

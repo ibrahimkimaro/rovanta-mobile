@@ -40,7 +40,7 @@ export function SecuritySettingsPanel(props: SecuritySettingsPanelProps): React.
                 Biometric Quick Unlock
               </Text>
               <Text style={[styles.rowSub, { color: colors.textSecondary }]}>
-                Use Face ID or Fingerprint to unlock ROVANTA
+                Use Face ID or Fingerprint to unlock MyRydeLink
               </Text>
             </View>
           </View>

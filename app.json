@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "ROVANTA",
+    "name": "MyRydeLink",
     "slug": "rovanta-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -28,16 +28,16 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#09090B",
-          "image": "./assets/images/rovanta-logo.png",
-          "imageWidth": 110
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/images/myrydelink-logo.png",
+          "imageWidth": 180
         }
       ],
       "expo-secure-store",
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Allow ROVANTA to use Face ID for fast, secure sign-in."
+          "faceIDPermission": "Allow MyRydeLink to use Face ID for fast, secure sign-in."
         }
       ],
       "expo-maps",

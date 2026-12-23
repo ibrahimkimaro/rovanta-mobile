@@ -15,6 +15,7 @@ import { BrandButton } from '@/components/ui/BrandButton';
 import { FormInput } from '@/components/ui/FormInput';
 import { VehicleImage } from '@/components/ui/VehicleImage';
 import { RovantaRadius, RovantaSpacing, RovantaTypography } from '@/config/theme';
+import { VehiclePricingAndRegionCard } from '@/features/owner/components/VehiclePricingAndRegionCard';
 import {
   FUEL_TYPES,
   RENTAL_MODES,
@@ -327,15 +328,36 @@ export default function OwnerVehicleFormScreen(): React.ReactElement {
           ]}
         />
 
-        <BrandButton
-          label={f.isEdit ? 'Save Changes' : 'Publish Vehicle'}
-          icon="checkmark-circle-outline"
-          onPress={f.handleSubmit}
-          loading={f.isSaving}
-          disabled={f.isUploadingPhoto}
-          compact
-        />
       </View>
+
+      <VehiclePricingAndRegionCard
+        travelScope={f.travelScope}
+        setTravelScope={f.setTravelScope}
+        allowedRegions={f.allowedRegions}
+        excludedRegions={f.excludedRegions}
+        onToggleRegion={f.toggleRegion}
+        pricingModes={f.pricingModes}
+        onTogglePricingMode={f.togglePricingMode}
+        hourlyRateTzs={f.hourlyRateTzs}
+        setHourlyRateTzs={f.setHourlyRateTzs}
+        minHours={f.minHours}
+        setMinHours={f.setMinHours}
+        perKmRateTzs={f.perKmRateTzs}
+        setPerKmRateTzs={f.setPerKmRateTzs}
+        baseTripFeeTzs={f.baseTripFeeTzs}
+        setBaseTripFeeTzs={f.setBaseTripFeeTzs}
+        useCases={f.useCases}
+        onToggleUseCase={f.toggleUseCase}
+        disabled={f.isSaving}
+      />
+
+      <BrandButton
+        label={f.isEdit ? t('owner_save_vehicle') : t('owner_publish_vehicle')}
+        icon="checkmark-circle-outline"
+        onPress={f.handleSubmit}
+        loading={f.isSaving}
+        disabled={f.isUploadingPhoto}
+      />
 
       {/* Category Dropdown Bottom Sheet */}
       <Modal

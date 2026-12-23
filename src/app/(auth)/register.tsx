@@ -33,7 +33,7 @@ export default function RegisterScreen(): React.ReactElement {
   return (
     <AuthShell
       title="Create account"
-      subtitle="Join ROVANTA in seconds."
+      subtitle="Join MyRydeLink in seconds."
       showBack
       compact
       noScroll

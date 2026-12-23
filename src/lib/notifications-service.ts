@@ -144,7 +144,7 @@ export async function notifyIncomingMessage(opts: {
   try {
     await Notifications.scheduleNotificationAsync({
       content: {
-        title: opts.senderName || 'New ROVANTA Message',
+        title: opts.senderName || 'New MyRydeLink Message',
         body: opts.body || 'Sent an attachment',
         sound: 'default',
         data: {
@@ -176,7 +176,7 @@ export async function notifyIncomingCall(opts: {
     activeCallNotificationId = await Notifications.scheduleNotificationAsync({
       content: {
         title: `Incoming ${opts.media === 'video' ? 'Video' : 'Voice'} Call`,
-        body: `${opts.callerName} is calling you on ROVANTA`,
+        body: `${opts.callerName} is calling you on MyRydeLink`,
         sound: 'default',
         categoryIdentifier: CALL_CATEGORY_ID,
         sticky: Platform.OS === 'android',

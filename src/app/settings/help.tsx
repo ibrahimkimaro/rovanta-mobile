@@ -14,15 +14,15 @@ interface FaqItem {
 const FAQS: readonly FaqItem[] = [
   {
     id: 'verify',
-    question: 'How does ROVANTA verify drivers & owners?',
+    question: 'How does MyRydeLink verify drivers & owners?',
     answer:
-      'Every vehicle owner and professional driver submits government NIDA ID and driving licence documents which are encrypted and manually reviewed by authorised ROVANTA staff.',
+      'Every vehicle owner and professional driver submits government NIDA ID and driving licence documents which are encrypted and manually reviewed by authorised MyRydeLink staff.',
   },
   {
     id: 'protection',
     question: 'What if an owner cancels my confirmed booking?',
     answer:
-      'Under our First-Booking Protection policy, ROVANTA helps arrange a comparable replacement vehicle or processes a full refund of your payment.',
+      'Under our First-Booking Protection policy, MyRydeLink helps arrange a comparable replacement vehicle or processes a full refund of your payment.',
   },
   {
     id: 'switch',
@@ -47,7 +47,7 @@ export default function HelpCenterScreen(): React.ReactElement {
   };
 
   const openEmail = (): void => {
-    void Linking.openURL('mailto:support@rovanta.co.tz?subject=ROVANTA%20Mobile%20Support');
+    void Linking.openURL('mailto:support@myrydelink.com?subject=MyRydeLink%20Mobile%20Support');
   };
 
   return (
@@ -82,7 +82,7 @@ export default function HelpCenterScreen(): React.ReactElement {
           </View>
           <Text style={[styles.contactTitle, { color: colors.textPrimary }]}>Email Support</Text>
           <Text style={[styles.contactSub, { color: colors.textSecondary }]}>
-            support@rovanta.co.tz
+            support@myrydelink.com
           </Text>
         </Pressable>
       </View>

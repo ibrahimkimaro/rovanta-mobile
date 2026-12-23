@@ -158,7 +158,7 @@ export function WorkspaceRoleSwitcher(): React.ReactElement {
                       {t(currentWorkspace.labelKey)} → {t(pendingWorkspace.labelKey)}
                     </Text>
                     <Text style={[styles.warningText, { color: colors.textSecondary }]}>
-                      • Your single ROVANTA account, verified NIDA/KYC, messages, and bookings stay
+                      • Your single MyRydeLink account, verified NIDA/KYC, messages, and bookings stay
                       synced automatically.{'\n'}
                       • Your dashboard tabs and tools will change to {t(pendingWorkspace.labelKey)}.
                     </Text>

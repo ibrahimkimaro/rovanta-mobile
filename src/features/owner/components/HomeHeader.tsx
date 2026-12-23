@@ -50,7 +50,7 @@ export function HomeHeader({
             {greeting},
           </Text>
           <Text style={[styles.name, { color: colors.textPrimary }]} numberOfLines={1}>
-            {fullName?.trim() || 'ROVANTA Member'}
+            {fullName?.trim() || 'MyRydeLink Member'}
           </Text>
         </View>
       </Pressable>
@@ -60,7 +60,7 @@ export function HomeHeader({
           onPress={() => router.push('/ai')}
           hitSlop={8}
           accessibilityRole="button"
-          accessibilityLabel="Open ROVANTA AI Assistant"
+          accessibilityLabel="Open MyRydeLink AI Assistant"
           style={[
             styles.iconBtn,
             { backgroundColor: colors.bgElevated, borderColor: colors.border },

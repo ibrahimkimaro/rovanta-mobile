@@ -72,10 +72,10 @@ export const enMessages = {
   menu_preferences_sub: 'Light/Dark theme, booking & chat alerts',
   menu_help: 'Help Center',
   menu_help_sub: 'FAQs, WhatsApp & email support',
-  menu_about: 'About ROVANTA',
+  menu_about: 'About MyRydeLink',
   menu_about_sub: 'App version, mission & legal policies',
   sign_out: 'Sign Out',
-  sign_out_title: 'Sign out of ROVANTA?',
+  sign_out_title: 'Sign out of MyRydeLink?',
   sign_out_stay: 'Stay Signed In',
 
   // Owner Home, Fleet & Add Vehicle
@@ -168,11 +168,11 @@ export const enMessages = {
   agreements_title: 'Rental Agreements',
   agreements_sub: 'Digital contracts & OTP signatures',
 
-  // ROVANTA AI
-  ai_title: 'ROVANTA AI',
+  // MyRydeLink AI
+  ai_title: 'MyRydeLink AI',
   ai_subtitle: 'Live vehicles, drivers, bookings & NIDA guide',
-  ai_placeholder: 'Ask ROVANTA AI anything...',
-  ai_thinking: 'ROVANTA AI is checking live data...',
+  ai_placeholder: 'Ask MyRydeLink AI anything...',
+  ai_thinking: 'MyRydeLink AI is checking live data...',
   ai_full_access: 'Full Access',
   ai_private: 'Private',
 
@@ -194,7 +194,7 @@ export const enMessages = {
   preferences_sub: 'Theme, language & alert controls',
   help_title: 'Help Center',
   help_sub: 'FAQs, WhatsApp & email support',
-  about_title: 'About ROVANTA',
+  about_title: 'About MyRydeLink',
   about_sub: 'App version, mission & legal policies',
 
   // Theme Transition
